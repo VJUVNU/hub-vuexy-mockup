@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA-2026-000054 · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.steps{display:flex;gap:0;overflow-x:auto;padding:16px 20px}
+.step{flex:1 1 0;min-width:120px;display:flex;flex-direction:column;gap:6px;position:relative;padding-right:12px}
+.step .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--gray-bg);color:var(--muted);position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:10px;left:22px;right:0;height:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step.done .dot{background:var(--green-bg);color:var(--green)}
+.step.done::before{background:#9FD4B3}
+.step.now .dot{background:var(--primary);color:#fff}
+.step .n1{font-weight:600;font-size:13px}
+.step .n2{font-size:12px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.tl li{display:flex;gap:12px}
+.tl .bubble{background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:4px}
+.kv{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px 16px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.more{position:relative}
+.menu{position:absolute;right:0;top:44px;z-index:30;width:230px;background:#fff;border-radius:10px;box-shadow:0 10px 32px rgba(47,43,61,.2);padding:6px;display:flex;flex-direction:column}
+.menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:6px}
+.menu button:hover{background:var(--gray-bg)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.stack{display:flex}.stack .av{border:2px solid #fff;margin-left:-8px}.stack .av:first-child{margin-left:0}
+.pane{position:sticky;top:20px}
+@media (max-width:560px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="tasks">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head" style="align-items:flex-start">
+<div style="min-width:0">
+<div class="crumb"><a href="tasks.html">My Tasks</a> › <span class="mono">TA-2026-000054</span></div>
+<h1 style="font-size:24px">Bàn giao tài sản, công cụ dụng cụ và trang thiết bị cho đơn vị</h1>
+<div class="subl" style="margin-top:8px;font-size:14px"><span class="tag amber">In progress</span><span>Task Assignment</span><span class="tag gray">Urgent</span></div>
+</div>
+<div class="actions">
+<button class="stack" data-open="people" aria-label="People involved: 4" style="border:0;background:none;padding:0"><span class="av">VA</span><span class="av">MK</span><span class="av">MC</span><span class="av" style="background:var(--gray-bg);color:var(--ink-2)">+1</span></button>
+<div class="more">
+<button class="btn" data-pop-toggle="moreMenu" aria-expanded="false" aria-label="More actions">More ▾</button>
+<div class="pop menu hidden" id="moreMenu" style="padding:6px;gap:0;top:44px;right:0">
+<button data-toast="Tag added">Add a tag…</button>
+<button data-toast="You will not get notifications for this case">Mute notifications</button>
+<button data-toast="Snoozed until Monday 08:00">Snooze…</button>
+<hr>
+<button data-toast="Pick a person to assign">Assign to someone…</button>
+<button data-toast="Pick a new due date">Set due date…</button>
+<button data-toast="Pick the new requester">Change requester…</button>
+<hr>
+<button style="color:var(--primary)" data-toast="Asks for a reason before cancelling">Cancel this task…</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="split">
+<div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+<section class="card" aria-label="Progress">
+<div class="steps">
+<div class="step done"><span class="dot">✓</span><span class="n1">Submitted</span><span class="n2">20 Nov</span></div>
+<div class="step done"><span class="dot">✓</span><span class="n1">Assign</span><span class="n2">21 Nov</span></div>
+<div class="step now"><span class="dot">3</span><span class="n1">Execute task</span><span class="n2">You + 1 supporter</span></div>
+<div class="step"><span class="dot">4</span><span class="n1">Requester review</span><span class="n2">Nguyễn Văn An</span></div>
+<div class="step"><span class="dot">5</span><span class="n1">Done</span><span class="n2"></span></div>
+</div>
+</section>
+
+<section class="card">
+<div class="tabs-u" role="tablist" data-panels="case">
+<button class="on" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+<button role="tab" data-tab="activity">Activity <span class="tag gray">6</span></button>
+<button role="tab" data-tab="files">Files <span class="tag gray">2</span></button>
+<button role="tab" data-tab="checklist">Checklist <span class="tag gray">2/4</span></button>
+</div>
+
+<div class="card-b" data-panel-of="case" data-panel="overview" style="display:flex;flex-direction:column;gap:20px">
+<p style="margin:0">Bàn giao toàn bộ tài sản, công cụ dụng cụ và trang thiết bị của phòng thí nghiệm tầng 3 cho đơn vị tiếp nhận trước ngày 30/11. Đối chiếu với sổ tài sản cố định, lập biên bản bàn giao có chữ ký hai bên.</p>
+<dl class="kv">
+<dt>Đơn vị tiếp nhận</dt><dd>Phòng Quản trị – Thiết bị</dd>
+<dt>Địa điểm</dt><dd>Phòng 305, tầng 3, nhà A</dd>
+<dt>Số lượng hạng mục</dt><dd>48</dd>
+<dt>Submitted</dt><dd class="muted">20 Nov 2026, 09:12</dd>
+</dl>
+<div style="background:var(--amber-bg);border-radius:10px;padding:12px 14px"><b>Latest note</b> · Lê Minh Châu, 2 days ago<div style="margin-top:4px">Đã đối chiếu xong 30/48 hạng mục, còn thiếu biên bản của 2 máy đo quang phổ.</div></div>
+</div>
+
+<div class="card-b hidden" data-panel-of="case" data-panel="activity">
+<ul class="tl">
+<li><span class="av">MC</span><div style="flex:1"><b>Lê Minh Châu</b> <span class="muted">commented · 2 days ago</span><div class="bubble">Đã đối chiếu xong 30/48 hạng mục, còn thiếu biên bản của 2 máy đo quang phổ.</div></div></li>
+<li><span class="av">MK</span><div><b>You</b> <span class="muted">saved a draft · 3 days ago</span></div></li>
+<li><span class="av">VA</span><div><b>Nguyễn Văn An</b> <span class="muted">added Lê Minh Châu as supporter · 21 Nov</span></div></li>
+<li><span class="av">VA</span><div><b>Nguyễn Văn An</b> <span class="muted">assigned the task to you · 21 Nov</span></div></li>
+<li><span class="av">VA</span><div><b>Nguyễn Văn An</b> <span class="muted">submitted the request · 20 Nov</span></div></li>
+</ul>
+<div style="display:flex;gap:10px;margin-top:20px"><span class="av">MK</span><div class="field" style="flex:1"><textarea aria-label="Write a comment" placeholder="Write a comment…" style="min-height:60px"></textarea><div style="text-align:right;margin-top:8px"><button class="btn sm" data-toast="Comment posted">Comment</button></div></div></div>
+</div>
+
+<div class="hidden" data-panel-of="case" data-panel="files">
+<ul class="list">
+<li><span class="grow"><span class="t1">So-tai-san-phong-305.xlsx</span><div class="muted">48 KB · Nguyễn Văn An · 20 Nov</div></span><button class="btn sm" data-toast="Downloading">Download</button></li>
+<li><span class="grow"><span class="t1">Bien-ban-ban-giao-nhap.docx</span><div class="muted">22 KB · Lê Minh Châu · 2 days ago</div></span><button class="btn sm" data-toast="Downloading">Download</button></li>
+</ul>
+</div>
+
+<div class="card-b hidden" data-panel-of="case" data-panel="checklist">
+<div style="display:flex;flex-direction:column;gap:10px">
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" checked> Kiểm kê theo sổ tài sản</label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" checked> Chụp ảnh hiện trạng thiết bị</label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox"> Lập biên bản bàn giao</label>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox"> Lấy chữ ký hai bên</label>
+</div>
+</div>
+</section>
+</div>
+
+<aside class="card pane" aria-label="Your step">
+<div class="card-h" style="flex-direction:column;align-items:flex-start;gap:4px">
+<span class="muted" style="font-size:12px;font-weight:600;letter-spacing:.04em">YOUR STEP</span>
+<h2 style="font-size:18px">Execute task</h2>
+<span class="late">Due 27 Nov, 12:00 · 19 days late</span>
+</div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<label class="field"><span class="lbl" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Result <span style="color:var(--primary)">*</span></span><textarea placeholder="What was done?"></textarea></label>
+<label class="field"><span style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Attachments</span><input type="file" style="padding:7px 10px"></label>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-toast="Draft saved">Save draft</button><button class="btn primary" data-toast="Submitted — the requester will review">Submit</button></div>
+</div>
+</aside>
+</div>
+
+<div class="drawer-bg hidden"></div>
+<div class="modal hidden" id="people" role="dialog" aria-label="People involved">
+<div class="card-h"><h2>People involved</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<ul class="list">
+<li><span class="av">VA</span><span class="grow"><span class="t1">Nguyễn Văn An</span><div class="muted">Requester</div></span></li>
+<li><span class="av">MK</span><span class="grow"><span class="t1">You</span><div class="muted">Assignee · Execute task</div></span></li>
+<li><span class="av">MC</span><span class="grow"><span class="t1">Lê Minh Châu</span><div class="muted">Supporter</div></span></li>
+<li><span class="av">TD</span><span class="grow"><span class="t1">Phạm Thu Dung</span><div class="muted">Following</div></span></li>
+</ul>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Chi tiết case — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Các nút Tag, Mute riêng + menu ⋯ dài</span> → một nút <b>More</b> gom mọi thao tác phụ.</li>
+<li><span class="was">Khối "Request" lặp Requester, Service, Current step</span> → người nằm ở cụm avatar, bước ở thanh tiến trình, chỉ giữ mô tả + dữ liệu đã nộp.</li>
+<li><span class="was">Sơ đồ BPMN + Process history</span> → thanh tiến trình 5 bước ở đầu trang; lịch sử và bình luận gộp vào tab Activity.</li>
+<li><span class="was">Khung bước có "Waiting on / Requested by" + chip hạn + nút nhắc</span> → chỉ còn tên bước, hạn và form.</li>
+<li>Bình luận hiện được ngay (bản cũ không có luồng bình luận ở layout thường).</li>
+</ul>
+</template>
+</body>
+</html>

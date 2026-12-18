@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VJU Hub – giao diện đơn giản hoá</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:24px}
+.rules{counter-reset:r;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules li{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 16px 14px 52px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pages a{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.pages a:hover{box-shadow:0 6px 18px rgba(47,43,61,.14)}
+.pages b{color:var(--ink)}
+@media (max-width:700px){.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+<div class="crumb"><a href="../">hub-vuexy-mockup</a> › simplified</div>
+<h1 style="font-size:30px">VJU Hub — giao diện đơn giản hoá</h1>
+<p class="muted" style="margin:8px 0 0;max-width:720px">Bản thử áp một bộ luật gọn cho toàn bộ các màn trên menu trái, dựa trên nhánh <span class="mono">feat/vuexy-unified-shell</span>. Mọi màn đều bấm được: tab, tìm kiếm, nút Filter, ngăn kéo chi tiết. Ở góc dưới phải mỗi màn có nút <b>Đã đơn giản gì</b> liệt kê thay đổi so với bản hiện tại. Dữ liệu và tên người đều là giả.</p>
+<p style="margin:16px 0 0"><a class="btn primary" href="dashboard.html">Mở prototype →</a></p>
+</div>
+
+<section>
+<h2 style="font-size:18px;margin-bottom:12px">Bảy luật áp cho mọi màn</h2>
+<ol class="rules">
+<li><b>Một chỗ cho mỗi việc lọc.</b> Trạng thái là hàng tab có số đếm; mọi tiêu chí khác vào một nút <b>Filter</b>, bộ lọc đang bật hiện thành chip gỡ được.</li>
+<li><b>Không thẻ KPI lặp số của tab.</b> Số nào đã nằm trên tab thì không vẽ thêm thẻ; chỉ giữ thẻ cho số không có chỗ khác.</li>
+<li><b>Mỗi dòng một dòng phụ.</b> Thông tin đã có cột riêng (người, quy trình) không nhắc lại dưới tiêu đề.</li>
+<li><b>Màu thay nhãn.</b> Quá hạn là hạn chót tô đỏ; nhãn chỉ hiện khi khác mặc định (Supporting, To claim, Archived…).</li>
+<li><b>Không đoạn giải thích trên màn.</b> Luật, chú thích dài chuyển vào liên kết "?" mở hộp.</li>
+<li><b>Sắp xếp bằng tiêu đề cột</b>, không thêm dropdown Sort; bỏ nút Density khỏi từng màn.</li>
+<li><b>Chi tiết mở tại chỗ.</b> Bấm dòng mở ngăn kéo bên phải (văn bản, danh mục) hoặc trang chi tiết (case); không có hai nút cùng dẫn một nơi.</li>
+</ol>
+</section>
+
+<section>
+<h2 style="font-size:18px;margin-bottom:12px">Các màn</h2>
+<div class="pages">
+<a href="dashboard.html"><b>Dashboard</b><span class="muted">Việc cần làm hôm nay</span></a>
+<a href="requests.html"><b>My Requests</b><span class="muted">4 tab, một Filter</span></a>
+<a href="tasks.html"><b>My Tasks</b><span class="muted">Phương án B đã chốt</span></a>
+<a href="case.html"><b>Chi tiết case</b><span class="muted">Thanh tiến trình + form bước</span></a>
+<a href="ai-chat.html"><b>AI Chat</b></a>
+<a href="data-hub.html"><b>Data Hub</b><span class="muted">Datasets</span></a>
+<a href="work-schedule.html"><b>Work Schedule</b><span class="muted">Tuần / Tháng / Danh sách</span></a>
+<a href="office.html"><b>E-Office</b><span class="muted">Văn bản đến</span></a>
+<a href="document-review.html"><b>Document Review</b></a>
+<a href="online-meetings.html"><b>Online Meetings</b><span class="muted">Zoom overview</span></a>
+<a href="google-workspace.html"><b>Google Workspace</b></a>
+<a href="my-profile.html"><b>My profile</b><span class="muted">Xem trước, sửa sau</span></a>
+<a href="workflow-reports.html"><b>Workflow Reports</b></a>
+<a href="contact-directory.html"><b>Contact Directory</b></a>
+<a href="vnu-catalog.html"><b>VNU Catalogs</b></a>
+<a href="shortlinks.html"><b>Shortlinks</b></a>
+</div>
+</section>
+</div>
+</body>
+</html>

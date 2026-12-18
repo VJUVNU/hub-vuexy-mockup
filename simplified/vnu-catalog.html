@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VNU Catalogs · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="catalog">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>VNU Catalogs</h1><div class="sub">Shared codes under the VNU MIS standard.</div></div>
+<div class="actions"><button class="btn" data-toast="Downloading all catalogs (.xlsx)">Export all</button></div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Catalog name or a code, e.g. giới tính, 014, Nam" aria-label="Search catalogs" data-search="cats"></label>
+<div class="seg" role="tablist" aria-label="Look in" data-panels="look">
+<button role="tab" data-tab="cats" class="on" aria-selected="true">Catalogs <span class="n">28</span></button>
+<button role="tab" data-tab="codes">Codes <span class="n">3</span></button>
+</div>
+</div>
+<div data-panel-of="look" data-panel="cats" class="table-wrap">
+<table class="t" id="cats" data-list-auto style="min-width:600px">
+<thead><tr><th class="sort" style="width:14%">Code</th><th class="sort" style="width:50%">Catalog</th><th class="sort" style="width:20%">Symbol</th><th class="sort r" style="width:16%">Entries</th></tr></thead>
+<tbody>
+<tr data-row data-open="cat014" style="cursor:pointer"><td class="mono">014</td><td><b>Giới tính</b></td><td class="mono muted">GioiTinh</td><td class="r" data-v="3">3</td></tr>
+<tr data-row data-open="cat014" style="cursor:pointer"><td class="mono">008</td><td><b>Dân tộc</b></td><td class="mono muted">DanToc</td><td class="r" data-v="55">55</td></tr>
+<tr data-row data-open="cat014" style="cursor:pointer"><td class="mono">025</td><td><b>Học hàm</b></td><td class="mono muted">HocHam</td><td class="r" data-v="2">2</td></tr>
+<tr data-row data-open="cat014" style="cursor:pointer"><td class="mono">026</td><td><b>Học vị</b></td><td class="mono muted">HocVi</td><td class="r" data-v="6">6</td></tr>
+<tr data-row data-open="cat014" style="cursor:pointer"><td class="mono">031</td><td><b>Tôn giáo</b></td><td class="mono muted">TonGiao</td><td class="r" data-v="16">16</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="cats">No catalog matches. Try the Codes tab.</div>
+</div>
+<div data-panel-of="look" data-panel="codes" class="hidden table-wrap">
+<table class="t" style="min-width:600px">
+<thead><tr><th style="width:16%">Code</th><th style="width:44%">Name</th><th style="width:40%">In catalog</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td>Nam</td><td class="muted">014 Giới tính</td></tr>
+<tr><td class="mono">2</td><td>Nữ</td><td class="muted">014 Giới tính</td></tr>
+<tr><td class="mono">01</td><td>Kinh</td><td class="muted">008 Dân tộc</td></tr>
+</tbody>
+</table>
+</div>
+<div class="foot"><span data-count-for="cats" data-noun="catalogs">—</span></div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="drawer hidden" id="cat014" role="dialog" aria-label="Catalog 014">
+<div class="card-h"><div><div class="mono muted">014 · GioiTinh</div><h2 style="margin-top:4px">Giới tính</h2></div><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="body">
+<table class="t"><thead><tr><th style="width:20%">Code</th><th style="width:40%">Name</th><th style="width:40%">English</th></tr></thead>
+<tbody><tr><td class="mono">1</td><td>Nam</td><td class="muted">Male</td></tr><tr><td class="mono">2</td><td>Nữ</td><td class="muted">Female</td></tr><tr><td class="mono">3</td><td>Khác</td><td class="muted">Other</td></tr></tbody></table>
+<button class="btn" data-toast="Downloading catalog 014 (.xlsx)">Export this catalog</button>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>VNU Catalogs — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Một ô tìm cho ra hai bảng cùng lúc (danh mục + mã)</span> → cùng ô tìm, hai tab Catalogs / Codes có số kết quả.</li>
+<li><span class="was">Mở danh mục là chuyển trang, mã + ký hiệu lặp ở breadcrumb và tiêu đề phụ</span> → mở ngăn kéo bên phải, không rời danh sách.</li>
+<li><span class="was">Cột No. đánh số</span> → bỏ, mã danh mục đã là số thứ tự.</li>
+</ul>
+</template>
+</body>
+</html>

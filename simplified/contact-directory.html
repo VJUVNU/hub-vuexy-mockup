@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Directory · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.unit-h td{background:#FAF9FB;font-weight:600;padding:10px 16px}
+.contact{display:flex;gap:12px;align-items:center}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="contacts">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>Contact Directory</h1>
+<div class="actions">
+<button class="btn" data-toast="Opens the printable directory">Print</button>
+<div style="position:relative"><button class="btn" data-pop-toggle="expMenu" aria-expanded="false">Export ▾</button>
+<div class="pop hidden" id="expMenu" style="top:44px;right:0;width:280px;gap:4px;padding:8px">
+<button class="btn ghost" style="justify-content:flex-start;color:var(--ink)" data-toast="Downloading Excel">Full-time lecturer matrix (Excel)</button>
+<button class="btn ghost" style="justify-content:flex-start;color:var(--ink)" data-toast="Downloading Excel">Lecturers by programme (Excel)</button>
+<button class="btn ghost" style="justify-content:flex-start;color:var(--ink)" data-toast="Downloading Excel">Administrative staff (Excel)</button>
+<button class="btn ghost" style="justify-content:flex-start;color:var(--ink)" data-toast="Pick the report period">Three Publicities report (Word)</button>
+</div></div>
+</div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Name, email, phone or unit (accents optional)" aria-label="Search contacts" data-search="people"></label>
+<select aria-label="Unit" style="height:38px;border:1px solid #DBDADE;border-radius:8px;padding:0 10px;font:inherit" onchange="hubFilter('people','unit',this.value)"><option value="all">All units</option><option value="bgh">Ban Giám hiệu</option><option value="cntt">Phòng CNTT</option><option value="dt">Phòng Đào tạo</option></select>
+</div>
+<div class="table-wrap">
+<table class="t" id="people" data-list-auto style="min-width:720px">
+<thead><tr><th style="width:40%">Name</th><th style="width:28%">Email</th><th style="width:18%">Mobile</th><th style="width:14%">Room</th></tr></thead>
+<tbody data-group>
+<tr class="unit-h"><td colspan="4">Ban Giám hiệu</td></tr>
+<tr data-row data-unit="bgh"><td><span class="contact"><span class="av lg">QH</span><span><b>Đỗ Quang Huy</b><div class="muted">Hiệu trưởng</div></span></span></td><td><a href="#">dq.huy@vju.ac.vn</a></td><td>—</td><td>A-501</td></tr>
+<tr data-row data-unit="bgh"><td><span class="contact"><span class="av lg">TL</span><span><b>Ngô Thanh Lan</b><div class="muted">Phó Hiệu trưởng</div></span></span></td><td><a href="#">nt.lan@vju.ac.vn</a></td><td>—</td><td>A-503</td></tr>
+</tbody>
+<tbody data-group>
+<tr class="unit-h"><td colspan="4">Phòng Công nghệ thông tin</td></tr>
+<tr data-row data-unit="cntt"><td><span class="contact"><span class="av lg">VA</span><span><b>Nguyễn Văn An</b><div class="muted">Trưởng phòng</div></span></span></td><td><a href="#">vn.an@vju.ac.vn</a></td><td>0912 111 222</td><td>A-201</td></tr>
+<tr data-row data-unit="cntt"><td><span class="contact"><span class="av lg">TD</span><span><b>Phạm Thu Dung</b><div class="muted">Chuyên viên</div></span></span></td><td><a href="#">pt.dung@vju.ac.vn</a></td><td>0912 333 444</td><td>A-202</td></tr>
+</tbody>
+<tbody data-group>
+<tr class="unit-h"><td colspan="4">Phòng Đào tạo</td></tr>
+<tr data-row data-unit="dt"><td><span class="contact"><span class="av lg">TB</span><span><b>Trần Thị Bình</b><div class="muted">Phó Trưởng phòng</div></span></span></td><td><a href="#">tt.binh@vju.ac.vn</a></td><td>0912 555 666</td><td>A-105</td></tr>
+<tr data-row data-unit="dt"><td><span class="contact"><span class="av lg">MC</span><span><b>Lê Minh Châu</b><div class="muted">Chuyên viên</div></span></span></td><td><a href="#">lm.chau@vju.ac.vn</a></td><td>0912 777 888</td><td>A-106</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="people">No one matches.</div>
+</div>
+<div class="foot"><span data-count-for="people" data-noun="people">—</span><span>Shared mailboxes: <a href="#">daotao@vju.ac.vn</a> · <a href="#">it@vju.ac.vn</a></span></div>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>Contact Directory — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Trang dựng như tờ in (logo, số La Mã) nằm trong app</span> → bảng tra cứu thường; bản in vẫn ở nút Print.</li>
+<li><span class="was">Tiêu đề cột không khớp nội dung (cột Name chứa ảnh, cột Position chứa tên + email + điện thoại)</span> → mỗi cột đúng một thông tin.</li>
+<li><span class="was">Ô tìm nằm ở thẻ riêng tách khỏi kết quả</span> → ô tìm + lọc đơn vị ngay trên bảng.</li>
+<li><span class="was">Menu xuất 3 nhóm lồng nhau</span> → một danh sách Export.</li>
+</ul>
+</template>
+</body>
+</html>

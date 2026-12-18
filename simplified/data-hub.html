@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasets · Data Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="data">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Datasets</h1>
+<div class="sub" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Your unit declared <b style="color:var(--ink)">12 of 18</b> required data groups for 2026 <span class="bar" style="width:140px;display:inline-block"><span style="width:67%"></span></span></div></div>
+<div class="actions"><button class="btn primary" data-open="newDs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create dataset</button></div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Status" data-list="ds" data-key="status" data-initial-tab="all">
+<button role="tab" data-tab="all">All <span class="n">86</span></button>
+<button role="tab" data-tab="active">Active <span class="n">52</span></button>
+<button role="tab" data-tab="declaring">Declaring <span class="n">14</span></button>
+<button role="tab" data-tab="pending">Pending review <span class="n alert">6</span></button>
+<button role="tab" data-tab="confirmed">Confirmed <span class="n">11</span></button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Dataset, group, unit or steward" aria-label="Search datasets" data-search="ds"></label>
+<button class="btn" data-pop-toggle="dsFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="dsFilter" data-list="ds">
+<div><div class="lbl">Data group</div><select data-key="grp" data-name="Group" aria-label="Data group"><option value="all">All groups</option><option value="vt">Văn thư – lưu trữ</option><option value="nh">Người học</option><option value="ts">Tài sản &amp; CSVC</option></select></div>
+<div><div class="lbl">Security</div><div class="opts" data-key="sec" data-name="Security"><button class="opt on" data-value="all">Any</button><button class="opt" data-value="public">Public</button><button class="opt" data-value="internal">Internal</button><button class="opt" data-value="restricted">Restricted</button></div></div>
+<div><div class="lbl">Archived</div><div class="opts" data-key="arch" data-name="Show"><button class="opt on" data-value="all">Include</button><button class="opt" data-value="archived" data-label="Archived only">Only archived (9)</button></div></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="dsFilter"></div>
+<div class="table-wrap">
+<table class="t" id="ds" style="min-width:820px">
+<thead><tr><th class="sort" style="width:36%">Dataset</th><th class="sort" style="width:20%">Owner</th><th class="sort" style="width:16%">Level</th><th class="sort r" style="width:12%">Records</th><th class="sort r" style="width:16%">Updated</th></tr></thead>
+<tbody>
+<tr data-row data-status="active confirmed" data-grp="vt" data-sec="internal"><td><span class="tt">Sổ công văn đến</span><div class="subl">Văn thư – lưu trữ · Internal</div></td><td>Phòng Hành chính<div class="muted">Steward: Nguyễn Văn An</div></td><td data-v="4"><span class="meter" title="Level 4 of 5, target 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <span class="muted">4/5</span></td><td class="r" data-v="12408">12,408</td><td class="r muted" data-v="2026-12-15">15 Dec</td></tr>
+<tr data-row data-status="active" data-grp="nh" data-sec="restricted"><td><span class="tt">Danh sách người học</span><div class="subl">Người học · Restricted</div></td><td>Phòng Đào tạo<div class="muted">Steward: Trần Thị Bình</div></td><td data-v="3"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <span class="muted">3/5</span></td><td class="r" data-v="2104">2,104</td><td class="r muted" data-v="2026-12-12">12 Dec</td></tr>
+<tr data-row data-status="pending" data-grp="ts" data-sec="internal"><td><span class="tt">Sổ tài sản cố định</span><div class="subl">Tài sản &amp; CSVC · Internal <span class="tag amber">Pending review</span></div></td><td>Phòng Quản trị<div class="muted">Steward: Lê Minh Châu</div></td><td data-v="2"><span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> <span class="muted">2/5</span></td><td class="r" data-v="948">948</td><td class="r muted" data-v="2026-12-10">10 Dec</td></tr>
+<tr data-row data-status="declaring" data-grp="nh" data-sec="internal"><td><span class="tt">Kết quả khảo sát người học</span><div class="subl">Người học · Internal <span class="tag gray">Declaring</span></div></td><td>Phòng KT&amp;ĐBCL<div class="muted">Steward: Phạm Thu Dung</div></td><td data-v="1"><span class="meter"><i class="on"></i><i></i><i></i><i></i><i></i></span> <span class="muted">1/5</span></td><td class="r muted" data-v="0">—</td><td class="r muted" data-v="2026-12-01">1 Dec</td></tr>
+<tr data-row data-status="active confirmed" data-grp="vt" data-sec="public"><td><span class="tt">Danh mục văn bản quy phạm nội bộ</span><div class="subl">Văn thư – lưu trữ · Public</div></td><td>Phòng Hành chính<div class="muted">Steward: Nguyễn Văn An</div></td><td data-v="5"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> <span class="muted">5/5</span></td><td class="r" data-v="312">312</td><td class="r muted" data-v="2026-11-28">28 Nov</td></tr>
+<tr data-row data-status="archived" data-arch="archived" data-grp="ts" data-sec="internal"><td><span class="tt">Kiểm kê tài sản 2024</span><div class="subl">Tài sản &amp; CSVC · Internal <span class="tag gray">Archived</span></div></td><td>Phòng Quản trị<div class="muted">Steward: Lê Minh Châu</div></td><td data-v="3"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <span class="muted">3/5</span></td><td class="r" data-v="1120">1,120</td><td class="r muted" data-v="2025-03-02">2 Mar 2025</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="ds">No datasets match.</div>
+</div>
+<div class="foot"><span data-count-for="ds" data-noun="datasets shown">—</span><div class="pager"><button class="on" aria-current="page">1</button><button>2</button><button>3</button></div></div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="modal hidden" id="newDs" role="dialog" aria-label="Create dataset">
+<div class="card-h"><h2>Create dataset</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<label class="field">Name<input placeholder="e.g. Sổ công văn đi"></label>
+<label class="field">Data group<select><option>Văn thư – lưu trữ</option><option>Người học</option><option>Tài sản &amp; CSVC</option></select></label>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-close>Cancel</button><button class="btn primary" data-toast="Draft dataset created">Create</button></div>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Data Hub — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">4 thẻ KPI + dropdown Status có đếm</span> → một hàng tab trạng thái có số.</li>
+<li><span class="was">Câu dài "Level 3 is the threshold…" ở đầu trang</span> → một dòng tiến độ khai báo + thanh %.</li>
+<li><span class="was">Dropdown Sort + tiêu đề cột sắp xếp</span> → chỉ sắp bằng tiêu đề cột.</li>
+<li><span class="was">Nút Readiness trùng menu, nút Density</span> → bỏ.</li>
+<li>Steward gộp dưới đơn vị sở hữu; trạng thái chỉ hiện nhãn khi khác Active.</li>
+<li>Archived không chiếm tab riêng, lọc trong Filter.</li>
+</ul>
+</template>
+</body>
+</html>

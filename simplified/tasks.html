@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Tasks · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="tasks">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>My Tasks</h1>
+<div class="actions">
+<a class="btn ghost" href="workflow-reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 16V10M12 16V6M17 16v-4"/></svg>Reports</a>
+</div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Status" data-list="tasks" data-key="status" data-initial-tab="open">
+<button role="tab" data-tab="all">All <span class="n">480</span></button>
+<button role="tab" data-tab="open">Open <span class="n">18</span></button>
+<button role="tab" data-tab="ontrack">On track <span class="n">13</span></button>
+<button role="tab" data-tab="late">Overdue <span class="n alert">5</span></button>
+<button role="tab" data-tab="done">Tasks done <span class="n">462</span></button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search title, code or person" aria-label="Search tasks" data-search="tasks"></label>
+<button class="btn" data-pop-toggle="taskFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="taskFilter" data-list="tasks">
+<div><div class="lbl">Showing</div>
+<select data-key="scope" data-name="Showing" aria-label="Showing"><option value="all">My tasks</option><option value="team">My team's tasks</option><option value="wfm">Workflows I manage</option></select></div>
+<div><div class="lbl">Your role</div>
+<div class="opts" data-key="role" data-name="Role"><button class="opt on" data-value="all">Any</button><button class="opt" data-value="assignee" data-label="Assigned">Assigned · 11</button><button class="opt" data-value="candidate" data-label="To claim">To claim · 2</button><button class="opt" data-value="supporter" data-label="Supporting">Supporting · 5</button></div></div>
+<div><div class="lbl">Workflow</div>
+<select data-key="wf" data-name="Workflow" aria-label="Workflow"><option value="all">All workflows</option><option value="ta">Task Assignment</option><option value="it">IT/PR Support</option><option value="fb">Feedback Collector</option><option value="ds">Document Submission</option></select></div>
+<div><div class="lbl">My tag</div>
+<select data-key="tag" data-name="Tag" aria-label="Tag"><option value="all">All tags</option><option value="urgent">Urgent</option><option value="waiting">Waiting on others</option></select></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="taskFilter"></div>
+
+<div class="table-wrap">
+<table class="t" id="tasks" style="min-width:760px">
+<thead><tr><th class="sort" style="width:52%">Task</th><th class="sort" style="width:19%">Requester</th><th class="sort" style="width:15%">Workflow</th><th class="sort r" style="width:14%" aria-sort="ascending">Deadline <span class="arr">↑</span></th></tr></thead>
+<tbody>
+<tr data-row data-href="case.html" data-status="open late" data-role="supporter" data-wf="ta" data-tag="urgent"><td><a class="tt" href="case.html">Bàn giao tài sản, công cụ dụng cụ và trang thiết bị cho đơn vị</a><div class="subl"><span>Execute task</span>·<span class="mono">TA-2026-000054</span><span class="tag teal">Supporting</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="muted">Task Assignment</td><td class="r late" data-v="2026-11-27">27 Nov, 12:00</td></tr>
+<tr data-row data-href="case.html" data-status="open late" data-role="supporter" data-wf="it"><td><a class="tt" href="case.html">Khảo sát và đề xuất phương án hạ tầng mạng tại tầng 2</a><div class="subl"><span>Requester review</span>·<span class="mono">IT-2026-000462</span><span class="tag teal">Supporting</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="muted">IT/PR Support</td><td class="r late" data-v="2026-12-02 11">2 Dec, 11:44</td></tr>
+<tr data-row data-href="case.html" data-status="open late" data-role="assignee" data-wf="fb"><td><a class="tt" href="case.html">Góp ý vòng 2 dự thảo Quy định về liêm chính khoa học</a><div class="subl"><span>Submit feedback</span>·<span class="mono">FB-2026-000017</span></div></td><td><span class="person"><span class="av">TB</span>Trần Thị Bình</span></td><td class="muted">Feedback Collector</td><td class="r late" data-v="2026-12-02 15">2 Dec, 15:30</td></tr>
+<tr data-row data-href="case.html" data-status="open late" data-role="assignee" data-wf="ta" data-tag="waiting"><td><a class="tt" href="case.html">Cập nhật danh mục thiết bị phòng thí nghiệm năm 2027</a><div class="subl"><span>Execute task</span>·<span class="mono">TA-2026-000071</span></div></td><td><span class="person"><span class="av">MC</span>Lê Minh Châu</span></td><td class="muted">Task Assignment</td><td class="r late" data-v="2026-12-09">9 Dec, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="open late" data-role="assignee" data-wf="it"><td><a class="tt" href="case.html">Cấp quyền truy cập hệ thống cho cán bộ mới</a><div class="subl"><span>Approve</span>·<span class="mono">IT-2026-000488</span></div></td><td><span class="person"><span class="av">TD</span>Phạm Thu Dung</span></td><td class="muted">IT/PR Support</td><td class="r late" data-v="2026-12-14">14 Dec, 09:00</td></tr>
+<tr data-row data-href="case.html" data-status="open ontrack" data-role="candidate" data-wf="it"><td><a class="tt" href="case.html">Thẩm định nội dung bài đăng tuyển sinh học kỳ 2</a><div class="subl"><span>Review</span>·<span class="mono">IT-2026-000501</span><span class="tag indigo">To claim</span></div></td><td><span class="person"><span class="av">ĐE</span>Hoàng Đức Em</span></td><td class="muted">IT/PR Support</td><td class="r" data-v="2026-12-17">17 Dec, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="open ontrack" data-role="assignee" data-wf="ta"><td><a class="tt" href="case.html">Tổng hợp báo cáo sử dụng phòng họp tháng 12</a><div class="subl"><span>Execute task</span>·<span class="mono">TA-2026-000083</span></div></td><td><span class="person"><span class="av">TB</span>Trần Thị Bình</span></td><td class="muted">Task Assignment</td><td class="r" data-v="2026-12-18">18 Dec, 12:00</td></tr>
+<tr data-row data-href="case.html" data-status="open ontrack" data-role="supporter" data-wf="ta"><td><a class="tt" href="case.html">Chuẩn bị hồ sơ kiểm định chương trình đào tạo</a><div class="subl"><span>Execute task</span>·<span class="mono">TA-2026-000090</span><span class="tag teal">Supporting</span></div></td><td><span class="person"><span class="av">MC</span>Lê Minh Châu</span></td><td class="muted">Task Assignment</td><td class="r" data-v="2026-12-23">23 Dec, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="open ontrack" data-role="assignee" data-wf="ds"><td><a class="tt" href="case.html">Tờ trình mua sắm thiết bị phòng học thông minh</a><div class="subl"><span>Summarize and decide</span>·<span class="mono">DS-2026-000032</span></div></td><td><span class="person"><span class="av">KG</span>Vũ Kim Giang</span></td><td class="muted">Document Submission</td><td class="r" data-v="2027-01-05">5 Jan, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="done" data-role="assignee" data-wf="it"><td><a class="tt" href="case.html">Hỗ trợ kỹ thuật hội thảo quốc tế về khoa học bền vững</a><div class="subl"><span>Resolve ticket</span>·<span class="mono">IT-2026-000440</span></div></td><td><span class="person"><span class="av">TD</span>Phạm Thu Dung</span></td><td class="muted">IT/PR Support</td><td class="r muted" data-v="2026-12-12">Done 12 Dec</td></tr>
+<tr data-row data-href="case.html" data-status="done" data-role="assignee" data-wf="ta"><td><a class="tt" href="case.html">Rà soát quyền truy cập Google Workspace của các đơn vị</a><div class="subl"><span>Execute task</span>·<span class="mono">TA-2026-000060</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="muted">Task Assignment</td><td class="r muted" data-v="2026-12-08">Done 8 Dec</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="tasks">No tasks match. You're all caught up.</div>
+</div>
+<div class="foot"><span data-count-for="tasks" data-noun="tasks shown">—</span><div class="pager"><button class="on" aria-current="page">1</button><button>2</button></div></div>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>My Tasks — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">4 thẻ Overdue / Due today / Awaiting you / Tasks done (7d)</span> → bỏ, số đã nằm trên tab.</li>
+<li>Giữ 5 tab trạng thái, mở mặc định ở <b>Open</b>.</li>
+<li><span class="was">My tasks, Role, Workflow, Tag (4 nút)</span> → một nút <b>Filter</b>; bộ lọc đang bật hiện thành chip gỡ được.</li>
+<li><span class="was">Dòng "Task Assignment · From …"</span> → chỉ còn tên bước + mã case.</li>
+<li><span class="was">Nhãn Overdue, Assigned to you</span> → hạn đỏ đã đủ; vai trò chỉ hiện khi là Supporting / To claim.</li>
+<li><span class="was">Cột Code, nút Density</span> → mã nằm ở dòng phụ, độ dày để trong cài đặt cá nhân.</li>
+</ul>
+</template>
+</body>
+</html>

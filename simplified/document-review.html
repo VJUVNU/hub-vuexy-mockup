@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Review · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="review">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Document Review</h1><div class="sub">Feedback rounds you started or were asked to join.</div></div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Status" data-list="sess" data-key="status" data-initial-tab="open">
+<button role="tab" data-tab="open">Open <span class="n">3</span></button>
+<button role="tab" data-tab="closed">Closed <span class="n">14</span></button>
+<button role="tab" data-tab="all">All <span class="n">17</span></button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search document or requester" aria-label="Search sessions" data-search="sess"></label>
+</div>
+<div class="table-wrap">
+<table class="t" id="sess" style="min-width:700px">
+<thead><tr><th class="sort" style="width:52%">Document</th><th class="sort" style="width:20%">Requester</th><th class="sort" style="width:16%">Responses</th><th class="r" style="width:12%"><span class="hidden">Actions</span></th></tr></thead>
+<tbody>
+<tr data-row data-href="case.html" data-status="open"><td><a class="tt" href="case.html">Dự thảo Quy định về liêm chính khoa học</a><div class="subl"><span class="tag indigo">Round 2</span><span>Comment on the document</span>·<span>closes 20 Dec</span></div></td><td><span class="person"><span class="av">TB</span>Trần Thị Bình</span></td><td><div class="bar" style="width:90px;display:inline-block;vertical-align:middle"><span style="width:60%"></span></div> <span class="muted">9/15</span></td><td class="r"><a class="btn sm ghost" href="#" data-toast="Opens response statistics">Stats</a></td></tr>
+<tr data-row data-href="case.html" data-status="open"><td><a class="tt" href="case.html">Kế hoạch chuyển đổi số giai đoạn 2027–2030</a><div class="subl"><span class="tag indigo">Round 1</span><span>Form</span>·<span>closes 5 Jan</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td><div class="bar" style="width:90px;display:inline-block;vertical-align:middle"><span style="width:20%"></span></div> <span class="muted">4/20</span></td><td class="r"><a class="btn sm ghost" href="#" data-toast="Opens response statistics">Stats</a></td></tr>
+<tr data-row data-href="case.html" data-status="open"><td><a class="tt" href="case.html">Quy chế chi tiêu nội bộ sửa đổi</a><div class="subl"><span class="tag indigo">Round 3</span><span>Comment on the document</span>·<span>closes 18 Dec</span></div></td><td><span class="person"><span class="av">KG</span>Vũ Kim Giang</span></td><td><div class="bar" style="width:90px;display:inline-block;vertical-align:middle"><span style="width:90%"></span></div> <span class="muted">18/20</span></td><td class="r"><a class="btn sm ghost" href="#" data-toast="Opens response statistics">Stats</a></td></tr>
+<tr data-row data-href="case.html" data-status="closed"><td><a class="tt" href="case.html">Chiến lược phát triển trường đến 2035</a><div class="subl"><span class="tag gray">Closed</span><span>Round 2</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="muted">22/22</td><td class="r"><a class="btn sm ghost" href="#" data-toast="Opens response statistics">Stats</a></td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="sess">No review sessions match.</div>
+</div>
+<div class="foot"><span data-count-for="sess" data-noun="sessions shown">—</span></div>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>Document Review — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Tiêu đề "Feedback Collector" lặp ở title, breadcrumb, H4</span> → một tiêu đề, khớp tên trên menu.</li>
+<li><span class="was">Chip giá trị thô "active", "annotate"</span> → chữ dễ đọc (Open, Comment on the document).</li>
+<li><span class="was">Tiêu đề và nút Open cùng dẫn một chỗ</span> → bấm cả dòng; chỉ giữ nút Stats.</li>
+<li>Thêm tab Open / Closed, ô tìm và cột tiến độ phản hồi (bản cũ không có).</li>
+</ul>
+</template>
+</body>
+</html>

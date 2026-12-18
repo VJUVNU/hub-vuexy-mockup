@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Workspace · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="google">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Google Workspace</h1><div class="sub">1,240 accounts · 12 suspended · synced 08:00</div></div>
+<div class="actions"><a class="btn" href="#" data-toast="Opens Users">Users</a><a class="btn" href="#" data-toast="Opens Shared drives">Shared drives</a></div>
+</div>
+
+<section class="card">
+<div class="card-h"><h2>Risks to fix</h2><span class="muted">4 checks</span></div>
+<ul class="list">
+<li><span class="tag red" style="min-width:48px;text-align:center">37</span><span class="grow"><span class="t1">Accounts without 2-step verification</span><div class="muted">Mostly part-time lecturers</div></span><a class="btn sm" href="#" data-toast="Opens the 2FA report">Review</a></li>
+<li><span class="tag amber" style="min-width:48px;text-align:center">58</span><span class="grow"><span class="t1">No sign-in for 180 days or more</span><div class="muted">Candidates for suspension</div></span><a class="btn sm" href="#" data-toast="Opens the stale login report">Review</a></li>
+<li><span class="tag amber" style="min-width:48px;text-align:center">6</span><span class="grow"><span class="t1">Shared drives with one manager or none</span><div class="muted">Files are lost if that person leaves</div></span><a class="btn sm" href="#" data-toast="Opens Shared drives">Review</a></li>
+<li><span class="tag green" style="min-width:48px;text-align:center">0</span><span class="grow"><span class="t1">Files shared outside vju.ac.vn</span><div class="muted">Nothing to do</div></span></li>
+</ul>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>Google Workspace — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">6 thẻ KPI cùng cỡ (Total users, Suspended lẫn các rủi ro)</span> → số tổng thành một dòng dưới tiêu đề, rủi ro thành danh sách "cần xử lý" có nút Review.</li>
+<li><span class="was">3 thẻ rủi ro cùng dẫn tới /reports</span> → mỗi dòng dẫn đúng báo cáo của nó.</li>
+<li><span class="was">3 thẻ lối tắt Users / Reports / Operations trùng menu</span> → bỏ, giữ 2 nút hay dùng ở đầu trang.</li>
+</ul>
+</template>
+</body>
+</html>

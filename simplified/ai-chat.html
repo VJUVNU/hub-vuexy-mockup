@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chat · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.chat{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 170px)}
+.hist{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:4px}
+.hist a{padding:9px 10px;border-radius:8px;display:block}
+.hist a.on{background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
+.conv{display:flex;flex-direction:column}
+.msgs{flex:1;padding:28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.me-b{align-self:flex-end;background:var(--primary);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;max-width:70%}
+.bot-b{align-self:flex-start;background:var(--bg);border-radius:14px 14px 14px 4px;padding:12px 16px;max-width:80%}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:10px}
+.composer textarea{flex:1;border:1px solid #DBDADE;border-radius:10px;padding:10px 12px;font:inherit;resize:none;height:46px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){.chat{grid-template-columns:1fr}.hist{display:none}}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="ai">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+<section class="card chat">
+<nav class="hist" aria-label="Conversations">
+<button class="btn sm" style="justify-content:center;margin-bottom:8px" data-toast="New conversation">+ New chat</button>
+<a href="#" class="on">Việc quá hạn của tôi</a>
+<a href="#">Thống kê việc của nhóm IT</a>
+<a href="#">Tìm hồ sơ cán bộ Phòng ĐT</a>
+</nav>
+<div class="conv">
+<div class="msgs">
+<div class="me-b">Tôi có những việc nào đang quá hạn?</div>
+<div class="bot-b">Bạn có <b>5 việc quá hạn</b>. Lâu nhất là <a href="case.html" style="color:var(--primary)">TA-2026-000054 — Bàn giao tài sản…</a>, trễ 19 ngày. Ba việc ở quy trình Task Assignment, hai việc ở IT/PR Support.<div class="sugg" style="margin-top:10px"><a class="btn sm" href="tasks.html">Mở My Tasks</a><button class="btn sm" data-toast="Drafting a reminder…">Nhắc người hỗ trợ</button></div></div>
+</div>
+<div style="padding:0 14px 10px" class="sugg"><button class="btn sm ghost" data-toast="Asking…">My recent requests</button><button class="btn sm ghost" data-toast="Asking…">IT team statistics</button><button class="btn sm ghost" data-toast="Asking…">List overdue requests</button></div>
+<div class="composer"><textarea aria-label="Message" placeholder="Ask about tasks, requests or people…"></textarea><button class="btn primary" data-toast="Sent">Send</button></div>
+</div>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>AI Chat — đã đơn giản gì</h3>
+<ul>
+<li>Trang vốn đã gọn; chỉ đổi: gợi ý câu hỏi nằm ngay trên ô nhập (không chỉ ở màn trống).</li>
+<li>Câu trả lời có nút dẫn thẳng tới màn liên quan (My Tasks, case).</li>
+<li><span class="was">Nút đổi tên / xoá hiện khi rê chuột từng dòng</span> → để trong menu chuột phải của lịch sử (không vẽ trong mockup).</li>
+</ul>
+</template>
+</body>
+</html>

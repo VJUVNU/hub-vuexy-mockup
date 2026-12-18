@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlinks · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="links">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Shortlinks</h1><div class="sub">42,318 clicks all time</div></div>
+<div class="actions">
+<a class="btn ghost" href="#" data-toast="Opens click statistics">Stats</a>
+<button class="btn primary" data-open="newLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New shortlink</button>
+</div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Status" data-list="links" data-key="status" data-initial-tab="all">
+<button role="tab" data-tab="all">All <span class="n">64</span></button>
+<button role="tab" data-tab="active">Active <span class="n">51</span></button>
+<button role="tab" data-tab="inactive">Inactive <span class="n">8</span></button>
+<button role="tab" data-tab="expired">Expired <span class="n">5</span></button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Code, title or destination" aria-label="Search shortlinks" data-search="links"></label>
+</div>
+<div class="table-wrap">
+<table class="t" id="links" style="min-width:760px">
+<thead><tr><th class="sort" style="width:36%">Short link</th><th class="sort" style="width:36%">Goes to</th><th class="sort r" style="width:12%">Clicks</th><th class="sort r" style="width:16%">Created</th></tr></thead>
+<tbody>
+<tr data-row data-status="active"><td><span class="tt mono" style="font-size:14px">link.vju.ac.vn/ts2026</span> <button class="btn sm ghost" data-toast="Copied link.vju.ac.vn/ts2026" aria-label="Copy link">Copy</button><div class="subl">Admissions 2026</div></td><td><div class="ellipsis muted" style="max-width:360px">https://tuyensinh.vju.ac.vn/dai-hoc-2026/thong-tin-tuyen-sinh</div></td><td class="r" data-v="1204">1,204</td><td class="r muted" data-v="2026-03-02">2 Mar</td></tr>
+<tr data-row data-status="active"><td><span class="tt mono" style="font-size:14px">link.vju.ac.vn/hoithao-qt</span> <button class="btn sm ghost" data-toast="Copied" aria-label="Copy link">Copy</button><div class="subl">Hội thảo quốc tế 18/12</div></td><td><div class="ellipsis muted" style="max-width:360px">https://forms.gle/registration-form</div></td><td class="r" data-v="356">356</td><td class="r muted" data-v="2026-11-20">20 Nov</td></tr>
+<tr data-row data-status="inactive"><td><span class="tt mono" style="font-size:14px">link.vju.ac.vn/khaosat-gv</span> <button class="btn sm ghost" data-toast="Copied" aria-label="Copy link">Copy</button><div class="subl">Khảo sát giảng viên <span class="tag gray">Inactive</span></div></td><td><div class="ellipsis muted" style="max-width:360px">https://survey.vju.ac.vn/lecturer-2026</div></td><td class="r" data-v="88">88</td><td class="r muted" data-v="2026-09-15">15 Sep</td></tr>
+<tr data-row data-status="expired"><td><span class="tt mono" style="font-size:14px">link.vju.ac.vn/open-day</span> <button class="btn sm ghost" data-toast="Copied" aria-label="Copy link">Copy</button><div class="subl">Open day 2025 <span class="tag amber">Expired</span></div></td><td><div class="ellipsis muted" style="max-width:360px">https://vju.ac.vn/events/open-day-2025</div></td><td class="r" data-v="2410">2,410</td><td class="r muted" data-v="2025-04-01">1 Apr 2025</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="links">No shortlinks match.</div>
+</div>
+<div class="foot"><span data-count-for="links" data-noun="links shown">—</span></div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="modal hidden" id="newLink" role="dialog" aria-label="New shortlink">
+<div class="card-h"><h2>New shortlink</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<label class="field">Destination URL<input placeholder="https://"></label>
+<label class="field">Short code (optional)<input placeholder="auto"></label>
+<details><summary class="muted" style="cursor:pointer">More options (title, expiry, redirect type)</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><label class="field">Title<input></label><label class="field">Expires<input type="date"></label></div></details>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-close>Cancel</button><button class="btn primary" data-toast="Shortlink created">Create</button></div>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Shortlinks — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">4 thẻ KPI lặp số của tab (Total = All, Active = Active)</span> → bỏ; tổng lượt bấm thành một dòng dưới tiêu đề.</li>
+<li><span class="was">Mã lặp 2 lần mỗi dòng (cột Code + trong URL)</span> → chỉ còn URL ngắn, có nút Copy.</li>
+<li><span class="was">Ô Link chồng 6 thứ (URL, title, đích, chủ sở hữu, trạng thái, mã chuyển hướng 302/301)</span> → tách cột "Goes to"; trạng thái chỉ hiện khi không Active; kiểu chuyển hướng vào trang sửa.</li>
+<li>Form tạo: chỉ hỏi URL, phần còn lại thu gọn.</li>
+</ul>
+</template>
+</body>
+</html>

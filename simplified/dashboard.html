@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.app-tile{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-weight:500}
+.app-tile:hover{border-color:#F2B8C1;background:#FFFBFB}
+.app-tile svg{width:20px;height:20px;color:var(--primary);flex:none}
+.time{width:58px;flex:none;font-weight:600}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Good afternoon, Minh Khoa</h1><div class="sub">You have <a href="tasks.html" class="late">5 overdue tasks</a> and 2 meetings left today.</div></div>
+<div class="actions"><a class="btn primary" href="requests.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New request</a></div>
+</div>
+
+<div class="split">
+<section class="card">
+<div class="card-h"><h2>Needs your action</h2><a class="link-btn" href="tasks.html">All tasks (18) →</a></div>
+<ul class="list">
+<li><span class="grow"><a class="t1 ellipsis" style="display:block" href="case.html">Bàn giao tài sản, công cụ dụng cụ và trang thiết bị cho đơn vị</a><div class="muted ellipsis">Execute task · TA-2026-000054</div></span><span class="late" style="white-space:nowrap">27 Nov</span></li>
+<li><span class="grow"><a class="t1 ellipsis" style="display:block" href="case.html">Khảo sát và đề xuất phương án hạ tầng mạng tại tầng 2</a><div class="muted ellipsis">Requester review · IT-2026-000462</div></span><span class="late" style="white-space:nowrap">2 Dec</span></li>
+<li><span class="grow"><a class="t1 ellipsis" style="display:block" href="case.html">Góp ý vòng 2 dự thảo Quy định về liêm chính khoa học</a><div class="muted ellipsis">Submit feedback · FB-2026-000017</div></span><span class="late" style="white-space:nowrap">2 Dec</span></li>
+<li><span class="grow"><a class="t1 ellipsis" style="display:block" href="case.html">Thẩm định nội dung bài đăng tuyển sinh học kỳ 2</a><div class="muted ellipsis">Review · IT-2026-000501 · <span class="tag indigo">To claim</span></div></span><span style="white-space:nowrap">Tomorrow</span></li>
+<li><span class="grow"><a class="t1 ellipsis" style="display:block" href="case.html">Tổng hợp báo cáo sử dụng phòng họp tháng 12</a><div class="muted ellipsis">Execute task · TA-2026-000083</div></span><span style="white-space:nowrap">Fri</span></li>
+</ul>
+</section>
+
+<section class="card">
+<div class="card-h"><h2>Today</h2><a class="link-btn" href="work-schedule.html">Schedule →</a></div>
+<ul class="list">
+<li><span class="time muted">08:30</span><span class="grow"><span class="t1">Giao ban tuần Phòng CNTT</span><div class="muted">Phòng 201 · done</div></span></li>
+<li><span class="time">14:00</span><span class="grow"><span class="t1">Họp triển khai Cổng Đào tạo</span><div class="muted">Zoom · 12 people</div></span></li>
+<li><span class="time">16:00</span><span class="grow"><span class="t1">Tiếp đoàn đối tác Nhật Bản</span><div class="muted">Phòng họp lớn, nhà A</div></span></li>
+</ul>
+</section>
+</div>
+
+<section class="card">
+<div class="card-h"><h2>My requests in progress</h2><a class="link-btn" href="requests.html">All requests (9) →</a></div>
+<ul class="list">
+<li><span class="grow"><a class="t1" href="case.html">Lắp đặt máy chiếu phòng 302 nhà A</a><div class="muted">Waiting on IT team · IT-2026-000455</div></span><span class="late">10 Dec</span></li>
+<li><span class="grow"><a class="t1" href="case.html">Tờ trình kế hoạch đào tạo ngắn hạn 2027</a><div class="muted">Waiting on Ban Giám hiệu · DS-2026-000041</div></span><span>19 Dec</span></li>
+<li><span class="grow"><a class="t1" href="case.html">Tạo tài khoản email cho cộng tác viên dự án</a><div class="muted">Waiting on IT team · IT-2026-000498</div></span><span>22 Dec</span></li>
+</ul>
+</section>
+
+<section class="card">
+<div class="card-h"><h2>Apps</h2></div>
+<div class="card-b apps">
+<a class="app-tile" href="data-hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Data Hub</a>
+<a class="app-tile" href="office.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6"/></svg>E-Office</a>
+<a class="app-tile" href="document-review.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6v18h12V7z"/></svg>Document Review</a>
+<a class="app-tile" href="online-meetings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online Meetings</a>
+<a class="app-tile" href="contact-directory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg>Contacts</a>
+<a class="app-tile" href="shortlinks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Shortlinks</a>
+</div>
+</section>
+</main>
+</div>
+<template id="notes">
+<h3>Dashboard — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">"My requests" xuất hiện hai lần (thẻ xem trước + khối 8 thẻ KPI)</span> → một danh sách "My requests in progress".</li>
+<li><span class="was">3 khối số liệu yêu cầu/việc (Your overview, KPI, System Workflow Overview)</span> → trang chủ chỉ trả lời "hôm nay tôi cần làm gì"; số liệu toàn hệ thống chuyển hẳn sang Workflow Reports.</li>
+<li><span class="was">Tiêu đề Dashboard lặp 3 lần</span> → lời chào + một câu tóm tắt có liên kết.</li>
+<li><span class="was">Khối HRM, Data dashboards trên trang chủ</span> → về đúng app của chúng (Contact Directory, Data Hub).</li>
+<li>Quick Access chỉ giữ các app hay dùng; đầy đủ vẫn ở menu trái.</li>
+</ul>
+</template>
+</body>
+</html>

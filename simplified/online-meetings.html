@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom overview · Online Meetings</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="meetings">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>Zoom overview</h1>
+<div class="actions"><button class="btn primary" data-toast="Opens booking form">Book a room</button></div>
+</div>
+
+<div role="alert" class="card" style="padding:12px 18px;display:flex;gap:12px;align-items:center;background:var(--amber-bg);box-shadow:none"><b style="color:var(--amber)">1 account needs attention</b><span class="muted" style="flex:1">zoom06@vju.ac.vn: license expires in 5 days</span><a class="link-btn" href="#" data-toast="Opens Accounts">Review</a></div>
+
+<div class="grid g3">
+<a class="card stat" href="#" data-toast="Opens Rooms today"><span class="k">Rooms right now</span><span class="v">3 free <span class="muted" style="font-size:16px;font-weight:500">· 5 busy</span></span></a>
+<a class="card stat" href="#" data-toast="Opens Accounts"><span class="k">Licensed accounts</span><span class="v">12 <span class="muted" style="font-size:16px;font-weight:500">of 15</span></span></a>
+<a class="card stat" href="#" data-toast="Opens Loans"><span class="k">On loan</span><span class="v">2</span></a>
+</div>
+
+<div class="split">
+<section class="card">
+<div class="card-h"><h2>Rooms today</h2><a class="link-btn" href="#" data-toast="Opens Rooms today">All rooms →</a></div>
+<ul class="list">
+<li><span class="tag green">Free</span><span class="grow"><span class="t1">Zoom 01</span><div class="muted">Next: 14:00 Họp triển khai Cổng Đào tạo</div></span></li>
+<li><span class="tag red">Busy</span><span class="grow"><span class="t1">Zoom 02</span><div class="muted">Hội đồng khoa học trường · until 11:30</div></span></li>
+<li><span class="tag red">Busy</span><span class="grow"><span class="t1">Zoom 03</span><div class="muted">Lớp JPS3003 online · until 12:00</div></span></li>
+<li><span class="tag green">Free</span><span class="grow"><span class="t1">Zoom 04</span><div class="muted">Free all day</div></span></li>
+</ul>
+</section>
+<section class="card">
+<div class="card-h"><h2>Cloud recording storage</h2><button class="btn sm ghost" data-toast="Refreshing from Zoom">Refresh</button></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between"><b>724 GB used</b><span class="muted">of 1 TB</span></div>
+<div class="bar" style="height:10px"><span style="width:72%"></span></div>
+<span class="muted" style="font-size:13px">Updated 2 hours ago. Admins are notified above 85%.</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Online Meetings — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">2 thẻ Free now / Busy now cùng dẫn Rooms today</span> → một thẻ "3 free · 5 busy", kèm danh sách phòng hôm nay.</li>
+<li><span class="was">Câu "nothing is asked of Zoom…" lặp ở tiêu đề phụ và thẻ</span> → bỏ.</li>
+<li><span class="was">Total / Used / Free / Used % + thanh tiến độ</span> → một dòng "724 GB of 1 TB" + thanh.</li>
+<li><span class="was">Nhiều cảnh báo error/warning/info</span> → một dải cảnh báo gom số lượng.</li>
+<li>Thêm nút Book a room — việc hay làm nhất.</li>
+</ul>
+</template>
+</body>
+</html>

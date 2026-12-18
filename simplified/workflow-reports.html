@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Reports · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.cols{display:flex;align-items:flex-end;gap:10px;height:160px;padding-top:10px}
+.cols div{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
+.cols i{flex:1;border-radius:4px 4px 0 0;background:var(--primary)}
+.cols i.b{background:#C9C7D1}
+.axis{display:flex;gap:10px;font-size:11px;color:var(--muted)}.axis span{flex:1;text-align:center}
+.hbar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="reports">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>Workflow Reports</h1><div class="sub">1 Dec – 16 Dec 2026 · all teams · <a class="link-btn" style="padding:0" href="#" data-open="rules">How is the score computed?</a></div></div>
+<div class="actions">
+<div class="seg" role="tablist" aria-label="Period"><button role="tab" data-tab="w">Week</button><button role="tab" data-tab="m" class="on" aria-selected="true">Month</button><button role="tab" data-tab="q">Quarter</button><button role="tab" data-tab="y">Year</button></div>
+<div style="position:relative"><button class="btn" data-pop-toggle="repFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="repFilter" data-list="rank" style="top:44px;right:0">
+<div><div class="lbl">Team</div><select data-key="team" data-name="Team" aria-label="Team"><option value="all">All teams</option><option value="it">IT</option><option value="hc">Hành chính</option></select></div>
+<div><div class="lbl">Workflow</div><select aria-label="Workflow"><option>All workflows</option><option>Task Assignment</option><option>IT/PR Support</option></select></div>
+<div><div class="lbl">Compare units by</div><div class="opts"><button class="opt on">Requester unit</button><button class="opt">Assignee unit</button></div></div>
+<div class="grid g2" style="gap:10px"><label class="field" style="font-size:12px;color:var(--muted)">Custom from<input type="date"></label><label class="field" style="font-size:12px;color:var(--muted)">to<input type="date"></label></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div></div>
+<button class="btn" data-toast="Opens print layout">Print</button>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="repFilter" style="background:#fff;border-radius:10px;border:0"></div>
+
+<div class="grid g4">
+<div class="card stat"><span class="k">Requests completed</span><span class="v">82%</span><span class="muted" style="font-size:12px">41 of 50</span></div>
+<div class="card stat"><span class="k">Tasks on time</span><span class="v">74%</span><span class="muted" style="font-size:12px">126 of 170</span></div>
+<div class="card stat" title="Average 31 h · 90th percentile 96 h"><span class="k">Median turnaround</span><span class="v">18 h</span><span class="muted" style="font-size:12px">avg 31 h · p90 96 h</span></div>
+<div class="card stat"><span class="k">Overdue now</span><span class="v late">14</span><span class="muted" style="font-size:12px">avg 4.2 days late</span></div>
+</div>
+
+<div class="grid g2">
+<section class="card"><div class="card-h"><h2>Requests created vs resolved</h2><div class="legend"><span><i style="background:#C9C7D1"></i>Created</span><span><i style="background:var(--primary)"></i>Resolved</span></div></div>
+<div class="card-b"><div class="cols"><div><i class="b" style="height:60%"></i><i style="height:45%"></i></div><div><i class="b" style="height:80%"></i><i style="height:70%"></i></div><div><i class="b" style="height:55%"></i><i style="height:62%"></i></div><div><i class="b" style="height:90%"></i><i style="height:58%"></i></div><div><i class="b" style="height:40%"></i><i style="height:50%"></i></div></div><div class="axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span></div></div></section>
+<section class="card"><div class="card-h"><h2>Workload by team</h2></div>
+<div class="card-b">
+<div class="hbar"><span>IT</span><div class="bar"><span style="width:88%"></span></div><b>64</b></div>
+<div class="hbar"><span>Hành chính</span><div class="bar"><span style="width:62%"></span></div><b>45</b></div>
+<div class="hbar"><span>Đào tạo</span><div class="bar"><span style="width:40%"></span></div><b>29</b></div>
+<div class="hbar"><span>Quản trị</span><div class="bar"><span style="width:30%"></span></div><b>22</b></div>
+</div></section>
+</div>
+
+<section class="card">
+<div class="card-h"><h2>Score ranking</h2>
+<div class="seg" role="tablist" aria-label="Rank by"><button role="tab" class="on" aria-selected="true">People</button><button role="tab" data-toast="Groups view">Teams</button><button role="tab" data-toast="Units view">Units</button></div></div>
+<div class="table-wrap">
+<table class="t" id="rank" style="min-width:680px">
+<thead><tr><th class="sort" style="width:34%">Staff</th><th class="sort r" style="width:14%">Score</th><th class="sort r" style="width:14%">Tasks</th><th class="sort r" style="width:14%">On time</th><th class="sort r" style="width:12%">Overdue</th><th style="width:12%"><span class="hidden">Details</span></th></tr></thead>
+<tbody>
+<tr data-row data-team="it"><td><span class="person"><span class="av">TD</span>Phạm Thu Dung</span></td><td class="r" data-v="96"><b>96</b></td><td class="r">38</td><td class="r">95%</td><td class="r">0</td><td class="r"><button class="btn sm ghost" data-toggle="d1" aria-expanded="false"><span class="lbl-t">Details</span></button></td></tr>
+<tr id="d1" class="hidden"><td colspan="6" style="background:#FBFAFC"><b>Completed:</b> 36 tasks · <b>Resolved:</b> 12 requests · Top workflow: IT/PR Support</td></tr>
+<tr data-row data-team="hc"><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="r" data-v="88"><b>88</b></td><td class="r">31</td><td class="r">84%</td><td class="r">2</td><td class="r"><button class="btn sm ghost" data-toast="Shows completed tasks">Details</button></td></tr>
+<tr data-row data-team="it"><td><span class="person"><span class="av">MK</span>Hoàng Minh Khoa</span></td><td class="r" data-v="71"><b>71</b></td><td class="r">27</td><td class="r">63%</td><td class="r late">5</td><td class="r"><button class="btn sm ghost" data-toast="Shows completed tasks">Details</button></td></tr>
+<tr data-row data-team="hc"><td><span class="person"><span class="av">MC</span>Lê Minh Châu</span></td><td class="r" data-v="69"><b>69</b></td><td class="r">22</td><td class="r">59%</td><td class="r late">3</td><td class="r"><button class="btn sm ghost" data-toast="Shows completed tasks">Details</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="modal hidden" id="rules" role="dialog" aria-label="Score rules">
+<div class="card-h"><h2>How the score is computed</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="card-b"><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px"><li>Each finished task scores by tier, weighted by the workflow.</li><li>Late tasks lose points per day overdue.</li><li>Requests you resolve add to the score; cancelled steps don't count.</li></ul></div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Workflow Reports — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Luật tính điểm giải thích 3 lần (đầu trang, thẻ lọc, bảng xếp hạng)</span> → một liên kết "How is the score computed?" mở hộp.</li>
+<li><span class="was">Thẻ lọc dày (kỳ, team, workflow, unit, form property, in)</span> → kỳ báo cáo thành nút chuyển, phần còn lại vào Filter.</li>
+<li><span class="was">8 thẻ KPI, 4 thẻ về thời gian xử lý</span> → 4 thẻ; avg/p90 thành dòng phụ của Median.</li>
+<li><span class="was">~10 biểu đồ + 2 khối danh sách theo người</span> → 2 biểu đồ chính + bảng xếp hạng có nút Details mở chi tiết từng người.</li>
+<li><span class="was">Bảng xếp hạng 12 cột</span> → 5 cột cốt lõi.</li>
+</ul>
+</template>
+</body>
+</html>

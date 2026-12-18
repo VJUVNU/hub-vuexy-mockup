@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Office · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.unread .tt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary);margin-right:8px;vertical-align:middle}
+tr:not(.unread) .tt{font-weight:500}
+.switch{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.switch input{width:34px;height:18px;accent-color:var(--primary)}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="office">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<div><h1>E-Office</h1><div class="sub">Synced with VNU E-Office at 09:12 today</div></div>
+<div class="actions">
+<label class="switch"><input type="checkbox" checked> Notify me of new documents</label>
+<button class="btn" data-toast="All marked as read">Mark all read</button>
+</div>
+</div>
+
+<section class="card">
+<div class="tabs-u" role="tablist" aria-label="Book">
+<button class="on" role="tab" aria-selected="true">Incoming <span class="tag gray">1,234</span></button>
+<button role="tab" data-toast="Outgoing book (mockup shows incoming only)">Outgoing <span class="tag gray">567</span></button>
+<button role="tab" data-toast="Starred (mockup shows incoming only)">Starred <span class="tag gray">8</span></button>
+</div>
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Handling status" data-list="docs" data-key="status" data-initial-tab="all" style="flex:none">
+<button role="tab" data-tab="all">All</button>
+<button role="tab" data-tab="unread">Unread <span class="n">12</span></button>
+<button role="tab" data-tab="unassigned">Not assigned <span class="n">4</span></button>
+<button role="tab" data-tab="progress">In progress <span class="n">23</span></button>
+<button role="tab" data-tab="late">Overdue <span class="n alert">3</span></button>
+<button role="tab" data-tab="done">Completed</button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Ref. no., subject or issuing body" aria-label="Search documents" data-search="docs"></label>
+<button class="btn" data-pop-toggle="docFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="docFilter" data-list="docs">
+<div><div class="lbl">Type</div><select data-key="type" data-name="Type" aria-label="Type"><option value="all">All types</option><option value="cv">Công văn</option><option value="qd">Quyết định</option><option value="tb">Thông báo</option></select></div>
+<div><div class="lbl">Urgency</div><div class="opts" data-key="urg" data-name="Urgency"><button class="opt on" data-value="all">Any</button><button class="opt" data-value="urgent">Urgent</button><button class="opt" data-value="normal">Normal</button></div></div>
+<div class="grid g2" style="gap:10px"><label class="field" style="font-size:12px;color:var(--muted)">Arrived from<input type="date"></label><label class="field" style="font-size:12px;color:var(--muted)">to<input type="date"></label></div>
+<div><div class="lbl">Group by</div><select aria-label="Group by"><option>No grouping</option><option>Arrival date</option><option>Person in charge</option></select></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="docFilter"></div>
+<div class="table-wrap">
+<table class="t" id="docs" style="min-width:780px">
+<thead><tr><th class="sort" style="width:8%">No.</th><th class="sort" style="width:50%">Document</th><th class="sort" style="width:24%">Handled by</th><th class="sort r" style="width:18%">Deadline</th></tr></thead>
+<tbody>
+<tr data-row class="unread" data-open="doc1" data-status="unread progress all" data-type="cv" data-urg="urgent" style="cursor:pointer"><td class="muted" data-v="1234">1234</td><td><span class="tt">V/v báo cáo tình hình triển khai chuyển đổi số năm 2026</span><div class="subl"><span class="mono">818/ĐHQGHN-CNTT</span>·<span>ĐHQG Hà Nội</span><span class="tag red">Urgent</span></div></td><td><span class="person"><span class="av">VA</span>Nguyễn Văn An</span></td><td class="r" data-v="2026-12-19">19 Dec <div class="muted" style="font-size:12px">in 3 days</div></td></tr>
+<tr data-row class="unread" data-open="doc1" data-status="unread unassigned" data-type="tb" data-urg="normal" style="cursor:pointer"><td class="muted" data-v="1233">1233</td><td><span class="tt">Thông báo lịch nghỉ Tết Nguyên đán 2027</span><div class="subl"><span class="mono">828/TB-ĐHQGHN</span>·<span>ĐHQG Hà Nội</span></div></td><td class="muted">Not assigned</td><td class="r muted" data-v="9999">—</td></tr>
+<tr data-row data-open="doc1" data-status="progress late" data-type="cv" data-urg="normal" style="cursor:pointer"><td class="muted" data-v="1229">1229</td><td><span class="tt">V/v cung cấp số liệu tuyển sinh phục vụ kiểm định</span><div class="subl"><span class="mono">790/ĐHQGHN-ĐT</span>·<span>Ban Đào tạo</span></div></td><td><span class="person"><span class="av">TB</span>Trần Thị Bình</span></td><td class="r late" data-v="2026-12-12">12 Dec <div style="font-size:12px">4 days overdue</div></td></tr>
+<tr data-row data-open="doc1" data-status="progress" data-type="qd" data-urg="normal" style="cursor:pointer"><td class="muted" data-v="1225">1225</td><td><span class="tt">Quyết định ban hành quy chế quản lý dữ liệu dùng chung</span><div class="subl"><span class="mono">4512/QĐ-ĐHQGHN</span>·<span>ĐHQG Hà Nội</span></div></td><td><span class="person"><span class="av">MC</span>Lê Minh Châu</span></td><td class="r" data-v="2026-12-30">30 Dec</td></tr>
+<tr data-row data-open="doc1" data-status="done" data-type="cv" data-urg="normal" style="cursor:pointer"><td class="muted" data-v="1210">1210</td><td><span class="tt">V/v cử cán bộ tham dự tập huấn an toàn thông tin</span><div class="subl"><span class="mono">760/ĐHQGHN-VP</span>·<span>Văn phòng ĐHQG</span></div></td><td><span class="person"><span class="av">TD</span>Phạm Thu Dung</span></td><td class="r muted" data-v="2026-12-05">Done 5 Dec</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="docs">No documents match.</div>
+</div>
+<div class="foot"><span data-count-for="docs" data-noun="documents shown">—</span><div class="pager"><button class="on" aria-current="page">1</button><button>2</button></div></div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="drawer hidden" id="doc1" role="dialog" aria-label="Document detail">
+<div class="card-h"><div><div class="mono muted">818/ĐHQGHN-CNTT · No. 1234</div><h2 style="margin-top:4px">V/v báo cáo tình hình triển khai chuyển đổi số năm 2026</h2></div><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="body">
+<dl class="dl"><dt>Issuing body</dt><dd>ĐHQG Hà Nội</dd><dt>Type</dt><dd>Công văn · Urgent</dd><dt>Signed</dt><dd>12 Dec 2026</dd><dt>Arrived</dt><dd>15 Dec 2026</dd><dt>Handled by</dt><dd>Nguyễn Văn An</dd><dt>Deadline</dt><dd>19 Dec 2026</dd></dl>
+<ul class="list" style="border:1px solid var(--line);border-radius:10px"><li><span class="grow"><span class="t1">818-CNTT.pdf</span><div class="muted">2 pages</div></span><button class="btn sm" data-toast="Opening file">Open</button></li></ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-toast="Pick who handles it">Assign</button><button class="btn" data-toast="Starred">Star</button><button class="btn" data-toast="Opens in VNU E-Office">Open in E-Office</button></div>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>E-Office — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">6 thẻ trạng thái + nút sổ Incoming/Outgoing + 3 dropdown + Sort + Group by (5 kiểu lọc)</span> → tab sổ ở trên, hàng tab trạng thái có số, mọi thứ khác vào Filter.</li>
+<li><span class="was">Thẻ đăng ký thông báo chiếm cả một hàng</span> → một công tắc nhỏ cạnh tiêu đề.</li>
+<li><span class="was">Ô tìm có thêm nút Search</span> → gõ là lọc.</li>
+<li><span class="was">Cột Ref. no. + Issuing body + Subject + chip Handling + chip Deadline</span> → một cột Document (trích yếu, số ký hiệu, nơi ban hành), hạn tô màu.</li>
+<li><span class="was">Mở rộng dòng ngay trong bảng</span> → bấm dòng mở ngăn kéo chi tiết bên phải.</li>
+<li>Văn bản chưa đọc có chấm đỏ thay cho cột/nhãn riêng.</li>
+</ul>
+</template>
+</body>
+</html>

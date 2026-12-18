@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My profile · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.prof{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.sec-h{display:flex;justify-content:space-between;align-items:center}
+.prof>*{min-width:0}
+.edit .ro{display:none}.view .rw{display:none}
+@media (max-width:900px){.prof{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="profile">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>My profile</h1>
+<div class="actions"><button class="btn" data-toast="Downloading Form 2C (.docx)">Export Form 2C</button></div>
+</div>
+
+<div class="prof">
+<section class="card card-b" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<span class="av" style="width:96px;height:96px;font-size:30px">MK</span>
+<div><div style="font-size:18px;font-weight:600">Hoàng Minh Khoa</div><div class="muted">Chuyên viên · Phòng CNTT</div></div>
+<button class="btn sm" data-toast="Choose a photo (JPG/PNG, max 2 MB)">Change photo</button>
+<dl class="dl" style="text-align:left;grid-template-columns:90px 1fr;width:100%;margin-top:6px"><dt>Staff code</dt><dd class="mono">VJU-0412</dd><dt>Email</dt><dd style="word-break:break-all">hm.khoa@vju.ac.vn</dd></dl>
+</section>
+
+<section class="card">
+<div class="tabs-u" role="tablist" data-panels="prof">
+<button class="on" role="tab" data-tab="personal" aria-selected="true">Personal</button>
+<button role="tab" data-tab="work">Work</button>
+<button role="tab" data-tab="training">Training</button>
+<button role="tab" data-tab="family">Family</button>
+<button role="tab" data-tab="history">History</button>
+</div>
+
+<div data-panel-of="prof" data-panel="personal" class="card-b view" id="personalBox" style="display:flex;flex-direction:column;gap:20px">
+<div class="sec-h"><h2 style="font-size:16px">Personal information</h2><button class="btn sm" onclick="var b=document.getElementById('personalBox');b.classList.toggle('view');b.classList.toggle('edit');this.textContent=b.classList.contains('edit')?'Cancel':'Edit'">Edit</button></div>
+<dl class="dl">
+<dt>Full name</dt><dd><span class="ro">Hoàng Minh Khoa</span><input class="rw field" style="height:36px;border:1px solid #DBDADE;border-radius:8px;padding:0 10px;font:inherit;width:100%" value="Hoàng Minh Khoa"></dd>
+<dt>Date of birth</dt><dd><span class="ro">14/03/1994</span><input class="rw" type="date" value="1994-03-14" style="height:36px;border:1px solid #DBDADE;border-radius:8px;padding:0 10px;font:inherit"></dd>
+<dt>Gender</dt><dd>Male</dd>
+<dt>Phone</dt><dd><span class="ro">0912 345 678</span><input class="rw" value="0912 345 678" style="height:36px;border:1px solid #DBDADE;border-radius:8px;padding:0 10px;font:inherit;width:100%"></dd>
+<dt>ID / passport</dt><dd class="muted">•••• •••• 1234 <button class="link-btn" data-toast="Shown after re-entering your password">Show</button></dd>
+<dt>Nationality</dt><dd>Việt Nam</dd>
+<dt>Social insurance</dt><dd class="muted">Not set</dd>
+</dl>
+<div class="rw" style="display:flex;justify-content:flex-end"><button class="btn primary" data-toast="Saved">Save changes</button></div>
+<h2 style="font-size:16px">Education</h2>
+<dl class="dl"><dt>Level</dt><dd>12/12</dd><dt>Academic title</dt><dd class="muted">Not set</dd></dl>
+</div>
+
+<div data-panel-of="prof" data-panel="work" class="hidden">
+<ul class="list"><li><span class="grow"><span class="t1">Chuyên viên · Phòng CNTT</span><div class="muted">Since 2022 · Full-time contract</div></span></li><li><span class="grow"><span class="t1">Cộng tác viên · Trung tâm Dữ liệu</span><div class="muted">2020 – 2022</div></span></li></ul>
+</div>
+<div data-panel-of="prof" data-panel="training" class="hidden"><ul class="list"><li><span class="grow"><span class="t1">Thạc sĩ Hệ thống thông tin</span><div class="muted">Trường ĐH Công nghệ · 2019</div></span></li></ul></div>
+<div data-panel-of="prof" data-panel="family" class="hidden"><div class="empty">No family records yet. <button class="link-btn" data-toast="Add a family member">Add</button></div></div>
+<div data-panel-of="prof" data-panel="history" class="hidden"><ul class="list"><li><span class="grow"><span class="t1">Phone number changed</span><div class="muted">You · 2 Dec 2026 · 0912 000 111 → 0912 345 678</div></span></li></ul></div>
+</section>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>My profile — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">Form luôn ở chế độ sửa với 4 khối ô nhập</span> → mặc định xem (đọc dễ hơn), bấm Edit mới thành ô nhập.</li>
+<li><span class="was">Phone, Status lặp ở thẻ tóm tắt và form</span> → thẻ trái chỉ còn ảnh, tên, chức vụ, mã, email.</li>
+<li><span class="was">7 mục menu con riêng (Address, Salary…)</span> → các tab trong cùng một trang; ít dùng thì gộp (Address vào Personal).</li>
+<li>Số giấy tờ tuỳ thân che mặc định.</li>
+</ul>
+</template>
+</body>
+</html>

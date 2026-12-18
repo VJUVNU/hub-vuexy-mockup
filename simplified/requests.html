@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Requests · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="requests">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>My Requests</h1>
+<div class="actions">
+<a class="btn ghost" href="workflow-reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 16V10M12 16V6M17 16v-4"/></svg>Reports</a>
+<button class="btn primary" data-open="newReq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New request</button>
+</div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Status" data-list="reqs" data-key="status" data-initial-tab="open">
+<button role="tab" data-tab="all">All <span class="n">64</span></button>
+<button role="tab" data-tab="open">In progress <span class="n">9</span></button>
+<button role="tab" data-tab="late">Overdue <span class="n alert">2</span></button>
+<button role="tab" data-tab="done">Resolved <span class="n">55</span></button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search title, code or person" aria-label="Search requests" data-search="reqs"></label>
+<button class="btn" data-pop-toggle="reqFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="reqFilter" data-list="reqs">
+<div><div class="lbl">Workflow</div><select data-key="wf" data-name="Workflow" aria-label="Workflow"><option value="all">All workflows</option><option value="it">IT/PR Support</option><option value="ta">Task Assignment</option><option value="ds">Document Submission</option></select></div>
+<div><div class="lbl">Waiting on</div><select data-key="who" data-name="Waiting on" aria-label="Waiting on"><option value="all">Anyone</option><option value="it">IT team</option><option value="hc">Phòng Hành chính</option></select></div>
+<div><div class="lbl">Outcome (resolved)</div><div class="opts" data-key="outcome" data-name="Outcome"><button class="opt on" data-value="all">Any</button><button class="opt" data-value="completed">Completed</button><button class="opt" data-value="rejected">Rejected</button><button class="opt" data-value="cancelled">Cancelled</button></div></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="reqFilter"></div>
+<div class="table-wrap">
+<table class="t" id="reqs" style="min-width:760px">
+<thead><tr><th class="sort" style="width:48%">Request</th><th class="sort" style="width:20%">Waiting on</th><th class="sort" style="width:17%">Workflow</th><th class="sort r" style="width:15%">Deadline</th></tr></thead>
+<tbody>
+<tr data-row data-href="case.html" data-status="open late" data-wf="it" data-who="it"><td><a class="tt" href="case.html">Lắp đặt máy chiếu phòng 302 nhà A</a><div class="subl"><span>Step: Resolve ticket</span>·<span class="mono">IT-2026-000455</span></div></td><td><span class="person"><span class="av">IT</span>IT team</span></td><td class="muted">IT/PR Support</td><td class="r late">10 Dec, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="open late" data-wf="ta" data-who="hc"><td><a class="tt" href="case.html">Chuẩn bị phòng họp cho đoàn đối tác Nhật Bản</a><div class="subl"><span>Step: Execute task</span>·<span class="mono">TA-2026-000077</span></div></td><td><span class="person"><span class="av">HC</span>Phòng Hành chính</span></td><td class="muted">Task Assignment</td><td class="r late">15 Dec, 08:00</td></tr>
+<tr data-row data-href="case.html" data-status="open" data-wf="ds" data-who="hc"><td><a class="tt" href="case.html">Tờ trình kế hoạch đào tạo ngắn hạn 2027</a><div class="subl"><span>Step: Leader decision</span>·<span class="mono">DS-2026-000041</span></div></td><td><span class="person"><span class="av">LĐ</span>Ban Giám hiệu</span></td><td class="muted">Document Submission</td><td class="r">19 Dec, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="open" data-wf="it" data-who="it"><td><a class="tt" href="case.html">Tạo tài khoản email cho cộng tác viên dự án</a><div class="subl"><span>Step: Review ticket</span>·<span class="mono">IT-2026-000498</span><span class="tag gray">Filed for Lê Minh Châu</span></div></td><td><span class="person"><span class="av">IT</span>IT team</span></td><td class="muted">IT/PR Support</td><td class="r">22 Dec, 12:00</td></tr>
+<tr data-row data-href="case.html" data-status="open" data-wf="ta" data-who="hc"><td><a class="tt" href="case.html">In và phát hành thẻ sinh viên khoá mới</a><div class="subl"><span>Step: Execute task</span>·<span class="mono">TA-2026-000088</span></div></td><td><span class="person"><span class="av">HC</span>Phòng Hành chính</span></td><td class="muted">Task Assignment</td><td class="r">5 Jan, 17:00</td></tr>
+<tr data-row data-href="case.html" data-status="done" data-outcome="completed" data-wf="it" data-who="it"><td><a class="tt" href="case.html">Đăng tin tuyển dụng giảng viên lên website</a><div class="subl"><span class="tag green">Completed</span><span class="mono">IT-2026-000402</span></div></td><td class="muted">—</td><td class="muted">IT/PR Support</td><td class="r muted">Resolved 9 Dec</td></tr>
+<tr data-row data-href="case.html" data-status="done" data-outcome="rejected" data-wf="ds" data-who="hc"><td><a class="tt" href="case.html">Đề xuất nâng cấp phần mềm thư viện</a><div class="subl"><span class="tag red">Rejected</span><span class="mono">DS-2026-000029</span></div></td><td class="muted">—</td><td class="muted">Document Submission</td><td class="r muted">Resolved 2 Dec</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="reqs">No requests match these filters.</div>
+</div>
+<div class="foot"><span data-count-for="reqs" data-noun="requests shown">—</span><div class="pager"><button class="on" aria-current="page">1</button></div></div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="modal hidden" id="newReq" role="dialog" aria-label="New request">
+<div class="card-h"><h2>New request</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<label class="search" style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="What do you need? e.g. IT support, leave request" aria-label="Search services"></label>
+<ul class="list" style="border:1px solid var(--line);border-radius:10px">
+<li><span class="grow"><span class="t1">IT/PR Support</span><div class="muted">Hỗ trợ kỹ thuật, tài khoản, website</div></span><button class="btn sm" data-toast="Opens the IT/PR Support form">Start</button></li>
+<li><span class="grow"><span class="t1">Task Assignment</span><div class="muted">Giao việc cho người hoặc đơn vị</div></span><button class="btn sm" data-toast="Opens the Task Assignment form">Start</button></li>
+<li><span class="grow"><span class="t1">Document Submission</span><div class="muted">Trình văn bản để lãnh đạo quyết định</div></span><button class="btn sm" data-toast="Opens the Document Submission form">Start</button></li>
+</ul>
+<a class="link-btn" href="#" data-toast="Opens the full service catalogue">Browse all services →</a>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>My Requests — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">4 thẻ Open / Overdue / Resolved / New (7d)</span> → bỏ, trùng số với tab.</li>
+<li><span class="was">Hàng chip kết quả riêng ở tab Resolved + 4 dropdown</span> → gom vào một nút Filter.</li>
+<li><span class="was">Cột Current task + dòng "workflow · Step: X"</span> → bước hiện tại nằm ở dòng phụ, bỏ cột trùng.</li>
+<li><span class="was">Cột Code, nhãn trạng thái trong tiêu đề</span> → mã ở dòng phụ; trạng thái do tab và màu hạn nói.</li>
+<li><b>New request</b> mở hộp chọn dịch vụ ngay tại chỗ thay vì nhảy sang trang Services.</li>
+</ul>
+</template>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Schedule · VJU Hub</title>
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.day-h td{background:#FAF9FB;font-weight:600;padding:9px 16px}
+.day-h.today td{background:var(--primary-soft);color:var(--primary-ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.dot.campus{background:var(--primary)}.dot.personal{background:#3F45B8}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line)}
+.month div{background:#fff;min-height:92px;padding:6px 8px;font-size:12px}
+.month .dn{font-weight:600;color:var(--muted)}
+.month .ev{display:block;margin-top:4px;border-radius:4px;padding:1px 6px;background:var(--primary-soft);color:var(--primary-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month .ev.p{background:var(--indigo-bg);color:var(--indigo)}
+.month .td{outline:2px solid var(--primary);outline-offset:-2px}
+</style>
+<script src="assets/hub.js"></script>
+</head>
+<body data-page="schedule">
+<div class="app">
+<aside class="side" id="side"></aside>
+<main class="main">
+<div id="topbar"></div>
+
+<div class="page-head">
+<h1>Work Schedule</h1>
+<div class="actions">
+<button class="btn ghost" data-toast="Opens the print view">Print</button>
+<button class="btn primary" data-open="newEv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New event</button>
+</div>
+</div>
+
+<section class="card">
+<div class="toolbar">
+<div style="display:flex;align-items:center;gap:6px">
+<button class="ib" aria-label="Previous week" style="border:1px solid var(--line);border-radius:8px">‹</button>
+<button class="btn" data-toast="Date picker opens here">15 – 21 Dec 2026 ▾</button>
+<button class="ib" aria-label="Next week" style="border:1px solid var(--line);border-radius:8px">›</button>
+<button class="btn ghost sm">Today</button>
+</div>
+<div style="flex:1"></div>
+<div class="seg" role="tablist" aria-label="View" data-panels="view">
+<button role="tab" data-tab="week" class="on" aria-selected="true">Week</button>
+<button role="tab" data-tab="month">Month</button>
+<button role="tab" data-tab="list">List</button>
+</div>
+<button class="btn" data-pop-toggle="evFilter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter <span class="btn-count hidden">0</span></button>
+<div class="pop hidden" id="evFilter" data-list="week">
+<div><div class="lbl">Events</div><div class="opts" data-key="type" data-name="Events"><button class="opt on" data-value="all">All</button><button class="opt" data-value="campus">Campus</button><button class="opt" data-value="personal">Personal</button><button class="opt" data-value="mine" data-label="Mine">Only mine</button></div></div>
+<div><div class="lbl">Show</div><div class="opts" data-key="kind" data-name="Show"><button class="opt on" data-value="all">Everything</button><button class="opt" data-value="online" data-label="Online">Online meetings</button><button class="opt" data-value="rec" data-label="Recorded">Has recording</button></div></div>
+<div class="pop-foot"><button class="link-btn" style="color:var(--muted)" data-pop-reset>Reset</button><button class="btn primary sm" data-pop-apply>Apply</button></div>
+</div>
+</div>
+<div class="chips hidden" data-chips-for="evFilter"></div>
+<div class="chips" style="border-bottom:0;color:var(--muted)"><span><span class="dot campus"></span>Campus</span><span><span class="dot personal"></span>Personal</span></div>
+
+<div data-panel-of="view" data-panel="week" class="table-wrap">
+<table class="t" id="week" style="min-width:760px">
+<thead><tr><th style="width:12%">Time</th><th style="width:38%">Event</th><th style="width:18%">Chair</th><th style="width:18%">Location</th><th style="width:14%">People</th></tr></thead>
+<tbody data-group>
+<tr class="day-h"><td colspan="5">Monday 15 Dec</td></tr>
+<tr data-row data-type="campus mine" data-kind="all"><td>08:30–10:00</td><td><span class="dot campus"></span><b>Giao ban tuần Ban Giám hiệu</b></td><td>Hiệu trưởng</td><td>Phòng họp lớn</td><td class="muted">14</td></tr>
+<tr data-row data-type="personal mine" data-kind="online rec"><td>14:00–15:00</td><td><span class="dot personal"></span><b>Rà soát tiến độ Cổng Đào tạo</b> <span class="tag indigo">Zoom</span></td><td>Nguyễn Văn An</td><td>Online</td><td class="muted">6</td></tr>
+</tbody>
+<tbody data-group>
+<tr class="day-h today"><td colspan="5">Tuesday 16 Dec · Today</td></tr>
+<tr data-row data-type="campus" data-kind="all"><td>09:00–11:30</td><td><span class="dot campus"></span><b>Hội đồng khoa học trường</b></td><td>Phó Hiệu trưởng</td><td>Phòng 501</td><td class="muted">21</td></tr>
+<tr data-row data-type="personal mine" data-kind="online"><td>14:00–15:30</td><td><span class="dot personal"></span><b>Họp triển khai Cổng Đào tạo</b> <span class="tag indigo">Zoom</span></td><td>Trần Thị Bình</td><td>Online</td><td class="muted">12</td></tr>
+<tr data-row data-type="campus mine" data-kind="all"><td>16:00–17:00</td><td><span class="dot campus"></span><b>Tiếp đoàn đối tác Nhật Bản</b></td><td>Hiệu trưởng</td><td>Phòng họp lớn, nhà A</td><td class="muted">9</td></tr>
+</tbody>
+<tbody data-group>
+<tr class="day-h"><td colspan="5">Thursday 18 Dec</td></tr>
+<tr data-row data-type="campus" data-kind="all"><td>All day</td><td><span class="dot campus"></span><b>Hội thảo quốc tế về khoa học bền vững</b></td><td>Khoa Khoa học liên ngành</td><td>Hội trường</td><td class="muted">120</td></tr>
+</tbody>
+</table>
+<div class="empty hidden" data-empty-for="week">No events match.</div>
+</div>
+
+<div data-panel-of="view" data-panel="month" class="hidden card-b">
+<div class="month">
+<div><span class="dn">Mon 1</span></div><div><span class="dn">2</span><span class="ev">Giao ban</span></div><div><span class="dn">3</span></div><div><span class="dn">4</span><span class="ev p">1:1 Phòng ĐT</span></div><div><span class="dn">5</span></div><div><span class="dn">6</span></div><div><span class="dn">7</span></div>
+<div><span class="dn">8</span><span class="ev">Giao ban</span></div><div><span class="dn">9</span></div><div><span class="dn">10</span><span class="ev">Họp HĐ trường</span></div><div><span class="dn">11</span></div><div><span class="dn">12</span><span class="ev p">Review dự án</span></div><div><span class="dn">13</span></div><div><span class="dn">14</span></div>
+<div><span class="dn">15</span><span class="ev">Giao ban</span><span class="ev p">Rà soát Cổng</span></div><div class="td"><span class="dn">16</span><span class="ev">HĐ khoa học</span><span class="ev p">Triển khai Cổng</span><span class="ev">Đoàn Nhật Bản</span></div><div><span class="dn">17</span></div><div><span class="dn">18</span><span class="ev">Hội thảo QT</span></div><div><span class="dn">19</span></div><div><span class="dn">20</span></div><div><span class="dn">21</span></div>
+</div>
+</div>
+
+<div data-panel-of="view" data-panel="list" class="hidden">
+<ul class="list">
+<li><span style="width:120px;flex:none">Mon 15 · 08:30</span><span class="grow"><span class="t1">Giao ban tuần Ban Giám hiệu</span><div class="muted">Phòng họp lớn</div></span></li>
+<li><span style="width:120px;flex:none">Mon 15 · 14:00</span><span class="grow"><span class="t1">Rà soát tiến độ Cổng Đào tạo</span><div class="muted">Online</div></span></li>
+<li><span style="width:120px;flex:none">Tue 16 · 09:00</span><span class="grow"><span class="t1">Hội đồng khoa học trường</span><div class="muted">Phòng 501</div></span></li>
+<li><span style="width:120px;flex:none">Tue 16 · 14:00</span><span class="grow"><span class="t1">Họp triển khai Cổng Đào tạo</span><div class="muted">Online</div></span></li>
+<li><span style="width:120px;flex:none">Thu 18</span><span class="grow"><span class="t1">Hội thảo quốc tế về khoa học bền vững</span><div class="muted">Hội trường</div></span></li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<button class="card-h" style="width:100%;border:0;background:none;text-align:left" data-toggle="weekNotes" aria-expanded="false" data-opened="Hide week notes" data-closed="Week notes"><h2 class="lbl-t">Week notes</h2><span class="muted">2 notes</span></button>
+<div id="weekNotes" class="card-b hidden">Tuần này ưu tiên chuẩn bị hội thảo quốc tế ngày 18/12. Phòng họp lớn bận cả ngày 16/12.</div>
+</section>
+
+<div class="drawer-bg hidden"></div>
+<div class="drawer hidden" id="newEv" role="dialog" aria-label="New event">
+<div class="card-h"><h2>New event</h2><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="body">
+<label class="field">Title<input placeholder="Meeting title"></label>
+<div class="grid g2" style="gap:12px"><label class="field">Date<input type="date" value="2026-12-17"></label><label class="field">Time<input type="time" value="09:00"></label></div>
+<label class="field">Type<select><option>Personal</option><option>Campus</option></select></label>
+<label class="field">Location<select><option>Phòng họp lớn, nhà A</option><option>Phòng 501</option><option>Online (Zoom)</option></select></label>
+<label class="field">People<input placeholder="Add people or a group"></label>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-close>Cancel</button><button class="btn primary" data-toast="Event created">Create</button></div>
+</div>
+</div>
+</main>
+</div>
+<template id="notes">
+<h3>Work Schedule — đã đơn giản gì</h3>
+<ul>
+<li><span class="was">3 cách đổi ngày (Date picker, ‹ ›, This week)</span> → ‹ khoảng ngày ▾ › + Today; bấm khoảng ngày để chọn ngày.</li>
+<li><span class="was">Locations + Work locations (2 nút cùng icon), More ▾ New Employee Group</span> → chuyển vào trang quản trị, bỏ khỏi thanh công cụ.</li>
+<li><span class="was">Màu dòng + nhãn loại</span> → một chấm màu, chú thích một lần.</li>
+<li><span class="was">Chip "3 schedules" ở mỗi ngày, nút tạo theo từng ngày</span> → bỏ; New event mở ngăn kéo bên phải.</li>
+<li>Week notes gập lại mặc định.</li>
+</ul>
+</template>
+</body>
+</html>
