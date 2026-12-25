@@ -292,22 +292,18 @@
     return '<ul class="tree">' + html + '</ul>';
   }
 
-  /* ---------- Chi tiết phiếu ---------- */
-  function originCard(r, isRoot) {
-    return '<section class="card origin" aria-label="Yêu cầu gốc"><div class="card-h"><h2>Yêu cầu gốc</h2><span class="ro">' + (isRoot ? 'Phiếu này là phiếu gốc' : 'Chỉ đọc') + '</span></div>' +
-      '<div class="card-b stackv"><div><b>' + esc(ROOT.title) + '</b><div class="muted" style="font-size:13px"><span class="mono">' + ROOT.code + '</span> · ' + P[ROOT.by].name + ' · ' + P[ROOT.by].phone + ' · gửi ' + ROOT.created + ' · hạn ' + ROOT.due + '</div></div>' +
+  /* ---------- Chi tiết phiếu: bố cục theo CaseDetail trên hub-staging ----------
+     Đầu trang (tiêu đề, trạng thái, người) → dải trạng thái 4 ô → hai cột:
+     trái là thẻ có tab, phải là thẻ bước của bạn rồi thẻ Chi tiết. */
+  function sec(title, extra, body) {
+    return '<section class="sec"><div class="sec-h"><h2>' + title + '</h2>' + (extra || '') + '</div>' + body + '</section>';
+  }
+  function originSection(isRoot) {
+    return sec('Yêu cầu gốc', '<span class="ro">' + (isRoot ? 'Phiếu này là phiếu gốc' : 'Chỉ đọc') + '</span>',
+      '<div class="origin stackv"><div><b>' + esc(ROOT.title) + '</b><div class="muted" style="font-size:13px"><span class="mono">' + ROOT.code + '</span> · ' + P[ROOT.by].name + ' · ' + P[ROOT.by].phone + ' · gửi ' + ROOT.created + ' · hạn ' + ROOT.due + '</div></div>' +
       '<div style="white-space:pre-line">' + esc(ROOT.content) + '</div>' +
       '<div><div class="lbl2">Tệp đính kèm</div>' + fileChips(ROOT.files) + '</div>' +
-      '<div><div class="lbl2">Văn bản eOffice</div><div class="quote"><b>' + ROOT.eoffice.no + '</b> · ' + ROOT.eoffice.date + '<br>' + ROOT.eoffice.title + '</div><div style="margin-top:8px">' + fileChips([ROOT.eoffice.file]) + '</div></div></div></section>';
-  }
-
-  function steps(state) {
-    var at = state === 'done' ? 4 : state === 'review' ? 2 : 1;
-    var names = ['Đã gửi', 'Thực hiện', 'Duyệt kết quả', 'Hoàn thành'];
-    return '<section class="card"><div class="steps">' + names.map(function (n, i) {
-      var cls = i < at ? 'done' : i === at ? 'now' : '';
-      return '<div class="step ' + cls + '"><span class="dot">' + (i < at ? '✓' : i + 1) + '</span><span class="n1">' + n + '</span><span class="n2">' + (i === 1 && state === 'rework' ? 'Làm lại · vòng 2' : '') + '</span></div>';
-    }).join('') + '</div></section>';
+      '<div><div class="lbl2">Văn bản eOffice</div><div class="quote"><b>' + ROOT.eoffice.no + '</b> · ' + ROOT.eoffice.date + '<br>' + ROOT.eoffice.title + '</div><div style="margin-top:8px">' + fileChips([ROOT.eoffice.file]) + '</div></div></div>');
   }
 
   function collect(r) {
@@ -328,35 +324,91 @@
       '<button class="btn" data-use="all">Đưa tất cả kết quả đã xong vào câu trả lời</button></div>';
   }
 
+  function stepCard(sub, body) {
+    return '<aside class="card step-card" aria-label="Bước của bạn"><div class="card-b stackv"><div><h2 class="sec-t">Hoàn thành bước của bạn</h2><div class="muted" style="font-size:13px">' + sub + '</div></div>' + body + '</div></aside>';
+  }
+  function foot(draft, main) {
+    return '<div class="step-foot"><button class="btn" data-toast="Đã lưu nháp (mockup)">' + draft + '</button>' + main + '</div>';
+  }
+  function form(value, files, removable) {
+    return '<label class="field"><span class="t1">Kết quả thực hiện <span style="color:var(--primary)">*</span></span><textarea id="answer" placeholder="Bạn đã làm được gì?">' + esc(value) + '</textarea></label>' +
+      '<div class="field"><span class="t1">Tệp đính kèm (' + files.length + ')</span><div class="files">' + (files.map(function (f, i) {
+        return '<span class="file"><b>' + f.name.split('.').pop() + '</b>' + esc(f.name) + '<span class="muted">từ ' + f.from + '</span>' + (removable ? '<button data-rm="' + i + '" aria-label="Bỏ tệp">✕</button>' : '') + '</span>';
+      }).join('') || '<span class="muted">Chưa có tệp</span>') + '</div></div>';
+  }
+
+  /* Thẻ bước: chỉ có khi người xem đang có việc trên phiếu này */
   function pane(r, code) {
-    var head = function (title, sub) {
-      return '<div class="card-h" style="flex-direction:column;align-items:flex-start;gap:4px"><span class="muted" style="font-size:12px;font-weight:600;letter-spacing:.04em">BƯỚC CỦA BẠN</span><h2 style="font-size:18px">' + title + '</h2>' + (sub || '') + '</div>';
-    };
-    var form = function (extra, value, files) {
-      return extra + '<label class="field"><span class="t1">Kết quả thực hiện <span style="color:var(--primary)">*</span></span><textarea id="answer" placeholder="Bạn đã làm được gì?">' + esc(value) + '</textarea></label>' +
-        '<div class="field"><span class="t1">Tệp đính kèm (' + files.length + ')</span><div class="files">' + (files.map(function (f, i) {
-          return '<span class="file"><b>' + f.name.split('.').pop() + '</b>' + esc(f.name) + '<span class="muted">từ ' + f.from + '</span><button data-rm="' + i + '" aria-label="Bỏ tệp">✕</button></span>';
-        }).join('') || '<span class="muted">Chưa có tệp</span>') + '</div></div>';
-    };
     if (code === ROOT.code && r.role === 'tiep') {
-      if (ui.sent) return '<aside class="card">' + head('Đã gửi lên', tag('review')) + '<div class="card-b stackv"><div class="quote">' + esc(ui.answer) + '</div>' + fileChips(ui.files.map(function (f) { return f.name; })) + '<div class="muted">Người giao gốc giờ thấy nội dung này. Đổi vai để kiểm tra.</div><button class="btn" data-unsend>Làm lại thao tác mẫu</button></div></aside>';
+      if (ui.sent) return stepCard('Thực hiện (Execute Task) · đã gửi lên', '<div class="quote">' + esc(ui.answer) + '</div>' + fileChips(ui.files.map(function (f) { return f.name; })) + '<div class="muted">Người giao gốc giờ thấy nội dung này. Đổi vai để kiểm tra.</div><button class="btn" data-unsend>Làm lại thao tác mẫu</button>');
       var open = childrenOf(ROOT.code).filter(function (k) { return k.state !== 'done'; }).length;
-      return '<aside class="card pane">' + head('Thực hiện (Execute Task)', due(ROOT.due, 'progress')) + '<div class="card-b stackv">' + collect(r) +
+      return stepCard('Thực hiện (Execute Task)', collect(r) +
         '<div class="note warn">Còn ' + open + ' phiếu cấp dưới chưa xong. Bạn vẫn gửi được; Hub không tự hoàn thành thay bạn.</div>' +
-        form('', ui.answer, ui.files) +
-        '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-toast="Đã lưu nháp (mockup)">Lưu nháp</button><button class="btn primary" data-send>Gửi lên người giao</button></div></div></aside>';
+        form(ui.answer, ui.files, true) + foot('Lưu nháp', '<button class="btn primary" data-send>Gửi</button>'));
     }
-    if (code === ROOT.code) return '<aside class="card">' + head('Duyệt kết quả (Review Completions)', '<span class="muted">1 phần chờ duyệt: ' + P.diep.name + '</span>') +
-      '<div class="card-b stackv">' + resultBlock(parts()[1], true) + (ui.sent ? '<div><b>' + P.son.name + '</b> đã gửi lên</div>' + resultBlock(parts()[0], true) : '') +
-      '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-toast="Đã yêu cầu làm lại (mockup)">Yêu cầu làm lại</button><button class="btn primary" data-toast="Đã duyệt (mockup)">Duyệt</button></div></div></aside>';
+    if (code === ROOT.code) return stepCard('Duyệt kết quả (Review Completions) · ' + P.diep.name, resultBlock(parts()[1], true) +
+      (ui.sent ? '<div><b>' + P.son.name + '</b> đã gửi lên</div>' + resultBlock(parts()[0], true) : '') +
+      '<div class="step-foot"><button class="btn" data-toast="Đã yêu cầu làm lại (mockup)">Yêu cầu làm lại</button><button class="btn primary" data-toast="Đã duyệt (mockup)">Duyệt</button></div>');
     var k = kid(code);
-    if (k.who === ROLES[r.role].me) return '<aside class="card pane">' + head('Thực hiện (Execute Task)', due(k.due, k.state)) + '<div class="card-b stackv">' +
-      k.rounds.map(function (x) { return '<div class="note bad"><b>Vòng làm lại</b> · ' + P[x.by].name + ' · ' + x.at + '<br>' + esc(x.text) + '</div>'; }).join('') +
-      form('', k.result || '', k.files.map(function (f) { return { name: f, from: 'vòng 1' }; })).replace(/<button data-rm[^>]*>✕<\/button>/g, '') +
-      '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-toast="Đã lưu nháp (mockup)">Lưu nháp</button><button class="btn primary" data-toast="Đã gửi lại cho người giao (mockup)">Gửi lại</button></div></div></aside>';
-    return '<aside class="card">' + head('Bạn là người giao phiếu này', '<span class="muted">' + P[k.who].name + ' đang giữ bước thực hiện</span>') +
-      '<div class="card-b stackv">' + (k.state === 'done' ? '<div class="note">Bạn đã duyệt kết quả. Nội dung đã sẵn ở mục “Kết quả từ cấp dưới” của phiếu cha.</div>' : '<div class="muted">Khi được nộp, bạn duyệt tại đây (Review Completions) và kết quả tự hiện ở phiếu cha.</div>') +
-      '<a class="btn" href="' + href({ code: k.parent, execute: k.parent === ROOT.code }) + '">Về phiếu cha ' + k.parent + '</a></div></aside>';
+    if (k.who !== ROLES[r.role].me) return '';
+    return stepCard('Thực hiện (Execute Task)', k.rounds.map(function (x) { return '<div class="note bad"><b>Vòng làm lại</b> · ' + P[x.by].name + ' · ' + x.at + '<br>' + esc(x.text) + '</div>'; }).join('') +
+      form(k.result || '', k.files.map(function (f) { return { name: f, from: 'vòng 1' }; }), false) +
+      foot('Lưu nháp', '<button class="btn primary" data-toast="Đã gửi lại cho người giao (mockup)">Gửi</button>'));
+  }
+
+  function band(r, code) {
+    var cell = function (label, value, sub, cls) {
+      return '<div class="band-cell ' + (cls || '') + '"><dt>' + label + '</dt><dd class="v">' + value + '</dd>' + (sub ? '<dd class="s">' + sub + '</dd>' : '') + '</div>';
+    };
+    var step = 'Thực hiện', wait, waitSub, d, state, mine, mineSub, action = false, round;
+    if (code === ROOT.code) {
+      d = ROOT.due; state = 'progress';
+      wait = r.role === 'goc' ? (ui.sent ? '1 trưởng đơn vị' : '2 trưởng đơn vị') : ui.sent ? '1 trưởng đơn vị khác' : 'Bạn và 1 người khác';
+      waitSub = (ui.sent ? 2 : 1) + '/3 người đã gửi';
+      if (r.role === 'goc') { mine = 'Duyệt kết quả'; mineSub = (ui.sent ? 2 : 1) + ' phần chờ bạn duyệt'; action = true; }
+      else if (ui.sent) { mine = 'Đã gửi'; mineSub = 'Chờ người giao duyệt'; }
+      else { mine = 'Gửi kết quả'; mineSub = 'Xem “Kết quả từ cấp dưới” rồi gửi'; action = true; }
+    } else {
+      var k = kid(code), me = ROLES[r.role].me;
+      d = k.due; state = k.state;
+      if (k.state === 'done') { step = 'Hoàn thành'; wait = 'Không ai'; }
+      else wait = name(k.who, r.role);
+      if (k.state === 'rework') round = 'Vòng 2';
+      if (k.who === me) { mine = k.state === 'rework' ? 'Làm lại và gửi' : 'Gửi kết quả'; action = true; }
+      else if (k.state === 'done') { mine = 'Không cần làm gì'; mineSub = 'Kết quả đã hiện ở phiếu cha'; }
+      else { mine = 'Chờ kết quả'; mineSub = k.by === me ? 'Bạn duyệt khi được nộp' : ''; }
+    }
+    return '<section class="card" aria-label="Phiếu đang ở đâu"><dl class="band">' +
+      cell('Bước hiện tại', step, round) + cell('Đang chờ', wait, waitSub) +
+      cell('Hạn', d, state === 'late' ? 'Đã quá hạn' : '', state === 'late' ? 'is-late' : '') +
+      cell('Phần của bạn', mine, mineSub, 'mine' + (action ? ' is-action' : '')) + '</dl></section>';
+  }
+
+  function peopleOf(r, code) {
+    if (code !== ROOT.code) return [kid(code).by, kid(code).who];
+    return r.role === 'goc' ? ['hung', 'son', 'diep', 'khanh'] : ['hung', 'son'];
+  }
+
+  function details(r, code, level) {
+    var k = code === ROOT.code ? null : kid(code);
+    var rows = [['Người giao', name(k ? k.by : ROOT.by, r.role)], ['Người nhận', k ? name(k.who, r.role) : r.role === 'goc' ? '3 trưởng đơn vị' : 'Bạn'],
+      ['Quy trình', 'Task Assignment'], ['Mã', '<span class="mono">' + code + '</span>'], ['Cấp', level]];
+    if (!k) rows.splice(2, 0, ['Đã gửi', ROOT.created]);
+    return '<section class="card card-b"><h2 class="sec-t">Chi tiết</h2><dl class="kvd">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl></section>';
+  }
+
+  /* Tệp người xem được mở trên phiếu này */
+  function caseFiles(r, code) {
+    var out = ROOT.files.concat(ROOT.eoffice.file).map(function (f) { return [f, 'Yêu cầu gốc']; });
+    if (code === ROOT.code) {
+      parts().forEach(function (p) {
+        if (canSeePart(r.role, p) && (r.role !== 'goc' || p.who !== 'son' || ui.sent)) p.files.forEach(function (f) { out.push([f, P[p.who].name]); });
+      });
+    } else {
+      var k = kid(code);
+      if (access(r.role, k, r.level).result) k.files.forEach(function (f) { out.push([f, P[k.who].name]); });
+    }
+    return out;
   }
 
   function casePage(r) {
@@ -370,18 +422,45 @@
     var state = isRoot ? (r.role === 'tiep' ? parts()[0].state : 'progress') : k.state;
     var level = isRoot ? 'Phiếu gốc' : childrenOf(code).length ? 'Phiếu giữa (cấp 2)' : 'Phiếu con (cấp ' + (k.parent === ROOT.code ? 2 : 3) + ')';
     var title = isRoot || r.role === 'goc' ? ROOT.title : k.ask;
-    var crumb = '<a href="' + href({ page: r.role === 'goc' ? 'requests' : 'tasks' }) + '">' + (r.role === 'goc' ? 'Yêu cầu của tôi' : 'Việc của tôi') + '</a>';
+
+    var people = peopleOf(r, code);
+    var head = '<header class="case-head"><h1>' + esc(title) + '</h1>' +
+      '<div class="subl">' + tag(state) + '<span class="tag gray">' + level + '</span></div>' +
+      '<div class="head-row"><span class="stack">' + people.map(av).join('') + '</span><button class="btn sm" data-toast="' + people.map(function (i) { return P[i].name; }).join(', ') + '">Người</button>' +
+      '<span class="head-actions"><button class="btn sm" data-toast="Gắn thẻ (mockup)">Thẻ</button><button class="btn sm" data-toast="Tắt thông báo (mockup)">Tắt thông báo</button><button class="btn sm" data-toast="Thao tác khác (mockup)" aria-label="Thêm thao tác">⋯</button></span></div></header>';
+
+    var from = '';
     if (!isRoot) {
-      crumb += ' › ' + codeLink(r, ROOT.code, esc(ROOT.title), '');
-      if (k.parent !== ROOT.code) crumb += ' › ' + codeLink(r, k.parent, 'Phần của ' + P[kid(k.parent).who].name, '');
+      var label = k.parent + ' · ' + ROOT.title;
+      from = '<div class="note">Được phân công từ ' + (canOpenCase(r.role, k.parent)
+        ? '<a href="' + href({ code: k.parent, execute: false }) + '"><b>' + esc(label) + '</b></a>' : '<b>' + esc(label) + '</b>') + '</div>';
     }
-    var head = '<div class="page-head"><div style="min-width:0"><div class="crumb">' + crumb + ' › <span class="mono">' + code + '</span></div><h1 style="font-size:23px">' + esc(title) + '</h1>' +
-      '<div class="subl" style="margin-top:8px;font-size:14px">' + tag(state) + '<span class="tag gray">' + level + '</span><span>Task Assignment</span>' +
-      (isRoot ? '<span>Người giao: ' + name('hung', r.role) + '</span>' : '<span>' + name(k.by, r.role) + ' giao cho ' + name(k.who, r.role) + '</span>') + '</div></div></div>';
-    var ask = isRoot ? '' : '<section class="card"><div class="card-h"><h2>Lời giao của ' + name(k.by, r.role) + '</h2><span class="ro">' + (k.by === ROLES[r.role].me ? 'Bạn viết' : 'Chỉ đọc') + '</span></div><div class="card-b stackv"><div>' + esc(k.ask) + '</div><div>' + due(k.due, k.state) + '</div></div></section>';
-    var treeCard = '<section class="card" aria-label="Chuỗi việc"><div class="card-h"><h2>Chuỗi việc</h2><button class="link-btn" data-all>Mở / đóng tất cả</button></div><div class="card-b">' + tree(r) + '</div></section>';
-    var activity = '<section class="card"><div class="card-h"><h2>Trao đổi trên phiếu này</h2></div><ul class="list"><li>' + av(isRoot ? 'hung' : k.by) + '<span class="grow"><span class="t1">' + name(isRoot ? 'hung' : k.by, r.role) + '</span><div class="muted">' + (isRoot ? 'đã gửi yêu cầu · ' + ROOT.created : 'đã giao tiếp việc này') + '</div></span></li></ul></section>';
-    return head + steps(state) + '<div class="split case"><div class="col">' + originCard(r, isRoot) + ask + treeCard + activity + '</div><div class="col" id="pane">' + pane(r, code) + '</div></div>';
+
+    var kids = childrenOf(code).filter(function (c) { return canSeeNode(r.role, c); });
+    var files = caseFiles(r, code);
+    var tabs = [['overview', 'Tổng quan'], ['activity', 'Hoạt động'], ['files', 'Tệp', files.length], ['follow', 'Tiếp nối', kids.length]];
+    var body;
+    if (ui.pane === 'activity') {
+      var items = [[isRoot ? ROOT.by : k.by, isRoot ? 'đã gửi yêu cầu · ' + ROOT.created : 'đã giao tiếp việc này']];
+      if (k && access(r.role, k, r.level).result) k.rounds.forEach(function (x) { items.push([x.by, x.text + ' · ' + x.at]); });
+      body = '<ul class="list">' + items.map(function (x) { return '<li>' + av(x[0]) + '<span class="grow"><span class="t1">' + name(x[0], r.role) + '</span><div class="muted">' + esc(x[1]) + '</div></span></li>'; }).join('') + '</ul>';
+    } else if (ui.pane === 'files') {
+      body = '<ul class="list">' + files.map(function (f) { return '<li><span class="grow"><span class="t1">' + f[0] + '</span><div class="muted">' + f[1] + '</div></span><button class="btn sm" data-toast="Mở tệp (mockup)">Mở</button></li>'; }).join('') + '</ul>';
+    } else if (ui.pane === 'follow') {
+      var links = (isRoot ? [] : [['Phiếu cha', k.parent, '']]).concat(kids.map(function (c) { return ['Phiếu con', c.code, ' · ' + name(c.who, r.role)]; }));
+      body = '<ul class="list">' + (links.map(function (x) { return '<li><span class="grow"><span class="t1">' + x[0] + '</span> <span class="mono">' + x[1] + '</span>' + x[2] + '</span>' + (canOpenCase(r.role, x[1]) ? '<a class="btn sm" href="' + href({ code: x[1], execute: false }) + '">Mở</a>' : '<span class="ro">Không mở được</span>') + '</li>'; }).join('') || '<li class="muted">Không có phiếu nối tiếp bạn được xem.</li>') + '</ul>';
+    } else {
+      body = originSection(isRoot) +
+        (isRoot ? '' : sec('Lời giao của ' + name(k.by, r.role), '<span class="ro">' + (k.by === ROLES[r.role].me ? 'Bạn viết' : 'Chỉ đọc') + '</span>', '<div>' + esc(k.ask) + '</div><div>' + due(k.due, k.state) + '</div>')) +
+        sec('Chuỗi việc', '<button class="link-btn" data-all>Mở / đóng tất cả</button>', tree(r));
+    }
+    var tabsCard = '<section class="card tabs-card"><div class="tabs-u" role="tablist">' + tabs.map(function (t) {
+      return '<button role="tab" data-tabx="' + t[0] + '" aria-selected="' + (ui.pane === t[0]) + '" class="' + (ui.pane === t[0] ? 'on' : '') + '">' + t[1] + (t[2] ? ' <span class="tag gray">' + t[2] + '</span>' : '') + '</button>';
+    }).join('') + '</div>' + body + '</section>';
+
+    var step = pane(r, code);
+    return head + from + band(r, code) + '<div class="case-cols' + (step ? ' is-form' : '') + '">' + tabsCard +
+      '<div class="col" id="pane">' + step + details(r, code, level) + '</div></div>';
   }
 
   /* ---------- So sánh 3 mức ---------- */
@@ -420,7 +499,7 @@
   function render() {
     var r = route();
     var key = r.page + r.code + r.execute + r.role;
-    if (r.page === 'case' && key !== lastKey) ui.nodes = { 'p-son': true };
+    if (r.page === 'case' && key !== lastKey) { ui.nodes = { 'p-son': true }; ui.pane = 'overview'; }
     shell(r);
     document.getElementById('view').innerHTML = r.page === 'case' ? casePage(r) : listPage(r);
     if (r.execute && key !== lastKey) {
@@ -439,7 +518,8 @@
     if (d.pick) { closeOverlay(); return go({ level: d.pick, role: 'goc', page: 'case', code: ROOT.code, execute: false }); }
     if (d.x !== undefined) return closeOverlay();
     if (d.toast) return toast(d.toast);
-    if (d.open) ui.open[d.open] = !ui.open[d.open];
+    if (d.tabx) ui.pane = d.tabx;
+    else if (d.open) ui.open[d.open] = !ui.open[d.open];
     else if (d.chain !== undefined) ui.chains.root = !ui.chains.root;
     else if (d.node) ui.nodes[d.node] = !ui.nodes[d.node];
     else if (d.all !== undefined) {

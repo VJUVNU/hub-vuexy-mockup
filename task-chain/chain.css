@@ -27,21 +27,48 @@ tr.kid > td { background: #FCFBFD; }
 .prog .bar { width: 64px; }
 .prog .bar span { background: var(--green); }
 
-.split.case { grid-template-columns: minmax(0, 1.7fr) minmax(360px, 1fr); }
-@media (max-width: 1100px) { .split.case { grid-template-columns: minmax(0, 1fr); } }
-.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.steps { display: flex; overflow-x: auto; padding: 16px 20px; }
-.step { flex: 1 1 0; min-width: 120px; display: flex; flex-direction: column; gap: 4px; position: relative; padding-right: 12px; }
-.step .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--gray-bg); color: var(--muted); position: relative; z-index: 1; }
-.step::before { content: ""; position: absolute; top: 10px; left: 22px; right: 0; height: 2px; background: var(--line); }
-.step:last-child::before { display: none; }
-.step.done .dot { background: var(--green-bg); color: var(--green); }
-.step.done::before { background: #9FD4B3; }
-.step.now .dot { background: var(--primary); color: #fff; }
-.step .n1 { font-weight: 600; font-size: 13px; }
-.step .n2 { font-size: 12px; color: var(--muted); }
+/* Chi tiết phiếu: kích thước lấy theo resources/css/vuexy-case.css trên hub-staging */
+.col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.case-head { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case-head h1 { font-size: 24px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.head-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.head-actions { margin-left: auto; display: flex; gap: 8px; }
+.stack { display: flex; }
+.stack .av { border: 2px solid #fff; margin-left: -8px; }
+.stack .av:first-child { margin-left: 0; }
+.band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.band-cell { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-left: 1px solid var(--line); }
+.band-cell:first-child { border-left: 0; }
+.band-cell > * { margin: 0; }
+.band-cell dt, .band-cell .s { color: var(--muted); font-size: 13px; }
+.band-cell .v { font-size: 18px; font-weight: 600; }
+.band-cell.is-late .v { color: var(--primary); }
+.band-cell.mine { background: #FAF9FB; border-radius: 0 var(--radius) var(--radius) 0; }
+.band-cell.mine.is-action { background: #FDF1F1; box-shadow: inset 0 3px 0 var(--primary); }
+.case-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.case-cols.is-form { grid-template-columns: minmax(0, 1fr) 420px; }
+.tabs-card { min-width: 0; }
+.sec { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sec-h h2, .sec-t { font-size: 16px; font-weight: 600; }
+.step-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+.kvd { margin: 8px 0 0; }
+.kvd > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; }
+.kvd > div + div { border-top: 1px solid var(--line); }
+.kvd dt { color: var(--muted); }
+.kvd dd { margin: 0; }
+@media (max-width: 1399.98px) {
+  .case-cols { grid-template-columns: minmax(0, 1fr) 300px; }
+  .case-cols.is-form { grid-template-columns: minmax(0, 1fr) 380px; }
+  .band-cell { padding: 18px; }
+}
+@media (max-width: 1023.98px) {
+  .case-cols, .case-cols.is-form { grid-template-columns: minmax(0, 1fr); }
+  .band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-.origin { border-left: 4px solid var(--primary); }
+.origin { border-left: 4px solid var(--primary); padding-left: 14px; }
 .ro { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--gray-bg); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
 .files { display: flex; flex-wrap: wrap; gap: 8px; }
 .file { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 13px; background: #fff; }
@@ -66,7 +93,7 @@ tr.kid > td { background: #FCFBFD; }
 
 .collect { border: 1px solid #F2B8C1; background: #FFFAFB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .collect .item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
-.pane textarea { min-height: 150px; }
+.step-card textarea { min-height: 150px; }
 .field .t1 { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 
 .cmp { width: min(1180px, calc(100% - 32px)) !important; }
