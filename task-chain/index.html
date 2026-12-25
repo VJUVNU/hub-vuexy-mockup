@@ -1,24 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chuỗi việc · VJU Hub (mockup)</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="../simplified/assets/hub.css">
-<link rel="stylesheet" href="chain.css">
+<meta name="robots" content="noindex">
+<title>VJU Hub</title>
+<script>
+(function () {
+  var h = location.hash, v = (h.match(/[?&]v=(goc|tiep|lam)/) || [])[1] || 'tiep', m = (h.match(/[?&]m=([abc])/) || [])[1];
+  var dir = { goc: 'nguoi-giao-goc', tiep: 'nguoi-giao-tiep', lam: 'nguoi-thuc-hien' }[v];
+  var file = /^#\/requests/.test(h) ? 'yeu-cau-cua-toi.html' : /^#\/case/.test(h) ? 'phieu-TA-2026-' + (v === 'lam' ? '900105' : '900100') + '.html' : 'viec-cua-toi.html';
+  location.replace(dir + '/' + file + (m ? '?muc=' + m : '') + (/\/execute/.test(h) ? '#case-step' : ''));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=nguoi-giao-tiep/viec-cua-toi.html"></noscript>
 </head>
-<body>
-<div class="demo" id="demo"></div>
-<div class="app">
-<aside class="side" id="side" aria-label="Menu chính"></aside>
-<main class="main">
-<div class="topbar" id="topbar"></div>
-<div id="view" class="view"></div>
-</main>
-</div>
-<div id="overlay"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body>
+<body></body>
 </html>
